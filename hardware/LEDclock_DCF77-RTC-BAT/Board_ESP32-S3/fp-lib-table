@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "LEDclock")(type "KiCad")(uri "${KIPRJMOD}/../LEDclock.pretty")(options "")(descr "Projekt-Footprints"))
+)
