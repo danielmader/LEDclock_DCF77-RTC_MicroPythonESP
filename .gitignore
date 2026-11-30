@@ -229,3 +229,10 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+## KiCad (lokale Ansichtseinstellungen, Sperr- und Sicherungsdateien)
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+__pycache__/
