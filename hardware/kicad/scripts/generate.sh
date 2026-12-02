@@ -11,6 +11,7 @@
 #   KICAD_PYTHON     Python with pcbnew   (Flatpak: wrapper around 'flatpak run --command=python3 org.kicad.KiCad')
 #   STOCK_FP_DIR     stock footprint libraries as seen by KICAD_PYTHON (Flatpak: /app/extensions/Library/footprints)
 #   WORK             scratch directory; must be under $HOME for the Flatpak sandbox
+#   SOURCE_DATE_EPOCH creation date written into the Inkscape PDFs (default 2026-11-30)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -23,6 +24,8 @@ KICAD_CLI="${KICAD_CLI:-kicad-cli}"
 KICAD_PYTHON="${KICAD_PYTHON:-kicad-python}"
 STOCK_FP_DIR="${STOCK_FP_DIR:-/app/extensions/Library/footprints}"
 WORK="${WORK:-${XDG_CACHE_HOME:-$HOME/.cache}/ledclock-generate}"
+# fixed PDF creation date, so a rerun with the same input gives the same PDF bytes
+SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(date -u -d 2026-11-30 +%s)}"
 mkdir -p "$WORK/tmp"
 
 declare -A BOARD=([A]="Board_ESP-WROOM-32/LEDclock_Board_ESP-WROOM-32" [B]="Board_ESP32-S3/LEDclock_Board_ESP32-S3")
@@ -43,6 +46,8 @@ build "$PROJ/LEDclock_DCF77-RTC-BAT.kicad_sch" all
 for V in A B; do build "$PROJ/${BOARD[$V]}.kicad_sch" "$V"; done
 # overview schematic as SVG for the README
 "$KICAD_CLI" sch export svg -e -o "$PROJ" "$PROJ/LEDclock_DCF77-RTC-BAT.kicad_sch" >/dev/null 2>&1
+# kicad-cli writes the export time into <title> and ignores SOURCE_DATE_EPOCH
+sed -i -E 's|(<title>SVG Image created as [^<]*) date [0-9T:-]+ |\1|' "$PROJ/LEDclock_DCF77-RTC-BAT.svg"
 
 echo "== perfboards"
 for V in A B; do
@@ -54,10 +59,10 @@ for V in A B; do
     python3 -I "$HERE/project_settings.py" "$WORK/spec_$V.json" "$B.kicad_pro"
     python3 -I "$HERE/render_wiring.py" "$WORK/spec_$V.json" "$(dirname "$B")/Verdrahtungsplan.svg"
     if flatpak info org.inkscape.Inkscape >/dev/null 2>&1; then
-        flatpak run org.inkscape.Inkscape --export-type=png --export-dpi=150 --export-background-opacity=1 \
+        flatpak run --env=SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" org.inkscape.Inkscape --export-type=png --export-dpi=150 --export-background-opacity=1 \
             -o "$(dirname "$B")/Verdrahtungsplan.png" "$(dirname "$B")/Verdrahtungsplan.svg" >/dev/null 2>&1 || true
         # PDF in 1:1 scale: printed at 100 % the hole grid matches the real perfboard
-        flatpak run org.inkscape.Inkscape --export-type=pdf --export-text-to-path \
+        flatpak run --env=SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" org.inkscape.Inkscape --export-type=pdf --export-text-to-path \
             -o "$(dirname "$B")/Verdrahtungsplan.pdf" "$(dirname "$B")/Verdrahtungsplan.svg" >/dev/null 2>&1 || true
     fi
     "$KICAD_CLI" pcb drc --schematic-parity --format json -o "$WORK/drc_$V.json" "$B.kicad_pcb" >/dev/null 2>&1

@@ -21,6 +21,9 @@ Das Skript erzeugt bzw. überschreibt:
 | `Board_ESP32-S3/…` | Schaltplan und Platine Variante B (ESP32-S3-DevKitC-1) |
 | `Board_*/Verdrahtungsplan.svg/.png/.pdf` | farbiger Verdrahtungsplan zum Löten; das PDF ist 1:1 (bei 100 % gedruckt passt das Lochraster) |
 
+Der Generator ist reproduzierbar: Zwei Läufe mit derselben Eingabe schreiben dieselben Dateien
+(feste UUIDs, festes PDF-Datum). Eine Änderung im Diff ist also eine echte Änderung.
+
 **Achtung:** Von Hand in KiCad gemachte Änderungen an diesen Dateien gehen beim nächsten Lauf
 verloren. Entweder die Änderung hier im Generator (oder in der SVG) nachziehen, oder die
 Dateien ab dann nur noch in KiCad pflegen.

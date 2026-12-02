@@ -26,12 +26,21 @@ def _fresh_schematic(path):
     if p.is_file():
         m = _re.search(r"\(uuid \"?([0-9a-f-]{36})", p.read_text(encoding="utf-8"))
         root = m.group(1) if m else None
-    root = root or str(uuid.uuid4())
+    root = root or str(uuid.uuid5(uuid.NAMESPACE_URL, f"ledclock/{PROJECT}/root"))
     t = _TEMPLATE.read_text(encoding="utf-8")
     t = _re.sub(r"\(uuid [0-9a-f-]{36}\)", f"(uuid {root})", t, count=1)
     p.write_text(t, encoding="utf-8")
 
 
+_uuid_seq = __import__("itertools").count()
+
+
+def _stable_uuid():
+    """UUIDs from a counter instead of uuid4: a rerun with the same input writes the same file."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"ledclock/{PROJECT}/{next(_uuid_seq)}"))
+
+
+sch_edit._new_uuid = _stable_uuid  # sch_edit creates every symbol, wire and label UUID through this
 _fresh_schematic(SCH)
 G = 2.54
 
@@ -307,7 +316,7 @@ for node in sexpr.get_all(tree, "label"):
 for s, x, y, size, bold in texts:
     sch_edit._insert_node(tree, ["text", q(s), ["exclude_from_sim", "no"], ["at", str(x), str(y), "0"],
                                  ["effects", font(size, bold), ["justify", "left", "bottom"]],
-                                 ["uuid", q(str(uuid.uuid4()))]])
+                                 ["uuid", q(_stable_uuid())]])
 
 paper = sexpr.get_first(tree, "paper")
 paper[1] = q("A3")
