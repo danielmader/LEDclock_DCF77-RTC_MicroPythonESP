@@ -5,7 +5,7 @@
     "pins": {
         "temt6000_adc": 4,
         "dcf77_data": 14,
-        "display_power": 21,
+        "display_power": null,
         "status_led": null
     }
 }
