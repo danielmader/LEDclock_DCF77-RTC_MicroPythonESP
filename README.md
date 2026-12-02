@@ -79,8 +79,7 @@ Schaltbild Peripherie (ohne Backup-Batterie)
 Anschlusspläne für beide Boards liegen in `hardware/drawings/` (Aufbau des Ordners: [hardware/README.md](./hardware/README.md)):
 
 * [Wiring Diagram ESP-WROOM-32](./hardware/drawings/Wiring%20Diagram_ESP-WROOM-32.png) ([PDF](./hardware/drawings/Wiring%20Diagram_ESP-WROOM-32.pdf))
-* [Wiring Diagram ESP32-S3-WROOM-1](./hardware/drawings/Wiring%20Diagram_ESP32-S3-WROOM-1.png) ([PDF](./hardware/drawings/Wiring%20Diagram_ESP32-S3-WROOM-1.pdf)) —
-  Stand 2026-08-01; „MAX7219 OFF“ an GPIO21 ist entfallen
+* [Wiring Diagram ESP32-S3-WROOM-1](./hardware/drawings/Wiring%20Diagram_ESP32-S3-WROOM-1.png) ([PDF](./hardware/drawings/Wiring%20Diagram_ESP32-S3-WROOM-1.pdf))
 
 ASCII-Übersicht am Beispiel ESP-WROOM-32:
 
