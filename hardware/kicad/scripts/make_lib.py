@@ -81,6 +81,12 @@ rtcmod_right = [None, None, None, None, None, None, ("7", "GND", "power_in")]
 rtc_left = [("5", "VDD", "power_in"), ("8", "SCL", I), ("1", "SDA", B), ("2", "CLKOE", I), ("6", "NC", NC)]
 rtc_right = [("7", "CLKOUT", "output"), ("3", "~{INT}", "open_collector"), None, None, ("4", "VSS", "power_in")]
 
+# 74HCT125 quad buffer, 3-state outputs; pinout from TI SCLS069G (DIP-14), one unit for the perfboard
+hct125_left = [("2", "1A", I), ("5", "2A", I), ("9", "3A", I), ("12", "4A", I), None, ("1", "~{1OE}", I),
+               ("4", "~{2OE}", I), ("10", "~{3OE}", I), ("13", "~{4OE}", I), ("7", "GND", "power_in")]
+hct125_right = [("3", "1Y", "tri_state"), ("6", "2Y", "tri_state"), ("8", "3Y", "tri_state"),
+                ("11", "4Y", "tri_state"), None, None, None, None, None, ("14", "VCC", "power_in")]
+
 symbols = [
     symbol("NodeMCU-32S", "U", "NodeMCU-32S", "NodeMCU-32S / ESP32-DevKitC devboard (ESP-WROOM-32), 2x19 pins, plugged into sockets",
            "ESP32 devkit NodeMCU ESP-WROOM-32", devkitc_left, devkitc_right, half_w=12.7, fp="LEDclock:NodeMCU-32S_Socket",
@@ -94,6 +100,9 @@ symbols = [
     symbol("RV-8263-C8_Module", "IC", "RV-8263-C8 Modul", "RV-8263-C8 RTC breakout module on a 1x08 socket (pin order per board layout; unused pins not identified)",
            "RTC I2C module", rtcmod_left, rtcmod_right, half_w=7.62, pin_len=2.54,
            fp="Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"),
+    symbol("74HCT125", "U", "74HCT125", "Quad bus buffer with 3-state outputs, TTL-level inputs (3.3 V logic to 5 V)",
+           "buffer level shifter HCT", hct125_left, hct125_right, half_w=7.62, pin_len=2.54,
+           fp="Package_DIP:DIP-14_W7.62mm", datasheet="https://www.ti.com/lit/ds/symlink/sn74hct125.pdf"),
 ]
 
 OUT.write_text("(kicad_symbol_lib (version 20251024) (generator \"kicad_symbol_editor\") (generator_version \"10.0\")\n"

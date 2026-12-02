@@ -14,7 +14,7 @@ Das Skript erzeugt bzw. überschreibt:
 
 | Datei | Inhalt |
 |---|---|
-| `LEDclock.kicad_sym`, `LEDclock.pretty/` | Projektsymbole und -Footprints (Devboard-Sockel, RTC-Modul, CR2032-Halter, C 7,62 mm) |
+| `LEDclock.kicad_sym`, `LEDclock.pretty/` | Projektsymbole und -Footprints (Devboard-Sockel, RTC-Modul, 74HCT125, CR2032-Halter, C 7,62 mm und 5,08 mm) |
 | `LEDclock_DCF77-RTC-BAT.kicad_sch` | Übersichtsschaltplan mit beiden Varianten |
 | `LEDclock_DCF77-RTC-BAT.svg` | Übersichtsschaltplan als Bild (für das README) |
 | `Board_ESP-WROOM-32/…` | Schaltplan und Platine Variante A (NodeMCU-32S) |
@@ -67,6 +67,7 @@ Weitere Variablen (`KICAD_SYMBOL_DIR`, `STOCK_FP_DIR`, `WORK`) stehen oben in `g
 | isolierter Draht oben | Leiterbahn F.Cu (0,5 mm) |
 | Loch, in dem ein Drahtende verlötet ist | Via |
 | Lötbrücke auf der Unterseite | Leiterbahn B.Cu (1,0 mm) |
+| Brücke unten direkt von Pin zu Pin (C2 und die GND/OE-Pins von U4) | `BRIDGES` in `boards.py`, nicht in der SVG |
 | intern verbundene GND/3V3-Pins eines Devboards | Jumper-Pad-Gruppe im Footprint |
 
 Die Farben der Drähte stammen aus der SVG (häufigste Farbe pro Netz). Wo die Zeichnung eine Farbe

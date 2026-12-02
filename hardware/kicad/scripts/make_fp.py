@@ -74,4 +74,10 @@ footprint("C_P7.62mm", "Capacitor, THT leads 7.62 mm apart (3 perfboard holes)",
           [rect(-1.5, 0.9, 1.5, 3 * P - 0.9, "F.SilkS"), rect(-1.5, 0.9, 1.5, 3 * P - 0.9, "F.Fab", 0.1),
            rect(-1.6, -1.1, 1.6, 3 * P + 1.1, "F.CrtYd", 0.05)],
           (2.8, 1.5 * P), (-2.8, 1.5 * P))
+# capacitor, leads 2 holes apart (100 nF ceramic)
+footprint("C_P5.08mm", "Capacitor, THT leads 5.08 mm apart (2 perfboard holes)",
+          [pad("1", 0, 0, square=True), pad("2", 0, 2 * P)],
+          [rect(-1.3, 0.9, 1.3, 2 * P - 0.9, "F.SilkS"), rect(-1.3, 0.9, 1.3, 2 * P - 0.9, "F.Fab", 0.1),
+           rect(-1.4, -1.1, 1.4, 2 * P + 1.1, "F.CrtYd", 0.05)],
+          (2.5, P), (-2.5, P))
 print("wrote", sorted(p.name for p in OUT.iterdir()))

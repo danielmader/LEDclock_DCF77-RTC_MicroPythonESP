@@ -22,7 +22,9 @@ def net_color_map(spec):
     for w in spec["wires"]:
         votes[w["net"]][w["color"]] += wire_len(w["pts"])
     colors, taken = {}, set()
-    for net in sorted(votes, key=lambda n: -sum(votes[n].values())):
+    # level-shifted nets (MOSI_5V ...) choose last, so adding them leaves the colours of all
+    # other nets as they were; they get a fallback colour when their drawn colour is taken
+    for net in sorted(votes, key=lambda n: (n.endswith("_5V"), -sum(votes[n].values()))):
         for color, _ in votes[net].most_common():
             if color not in taken:
                 break
