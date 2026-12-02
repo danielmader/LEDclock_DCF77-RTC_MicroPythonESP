@@ -163,9 +163,7 @@ if B:
           footprint="LEDclock:ESP32-S3-DevKitC-1_Socket")
     u2 = {"1": "+3V3", "2": "+3V3", "4": "TEMT6000_ADC", "12": "SDA", "15": "SCL",
           "20": "DCF77_SIG", "21": "+5V", "22": "GND", "23": "GND", "24": "GND", "44": "GND",
-          "39": "MOSI", "40": "CS", "41": "SCLK"}
-    if A:
-        u2["27"] = "MAX7219_OFF"
+          "39": "MOSI", "40": "CS", "41": "SCLK"}  # GPIO21 free: display off via MAX7219 shutdown register
     connect("U2", u2)
     for ref, net, x in (("R7", "SDA", 139.7), ("R6", "SCL", 149.86)):
         place("Device:R", ref, "10k", x, 165.1 + dyB, footprint=FP_R)
