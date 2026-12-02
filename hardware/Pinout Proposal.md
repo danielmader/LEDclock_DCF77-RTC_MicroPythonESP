@@ -57,6 +57,10 @@ Für die Übertragung an die LED-Matrix werden MOSI (Data), SCLK (Clock) und CS 
 
 Pin zur Ansteuerung des Versorgungsspannungsschalters für die Matrix.
 
+> **Entscheidung 2026-12-02 (Mad):** Kein Schalter auf der Platine, GPIO21 bleibt frei. Die Anzeige wird
+> über das Shutdown-Register des MAX7219 abgeschaltet (`Max7219Matrix.power()`); das braucht keine
+> zusätzlichen Bauteile. Der Abschnitt unten ist der ursprüngliche Vorschlag.
+
 * **ESP-WROOM-32 (Bisher angedacht):** `GPIO 0`.
 * **ESP32-S3 (Gewählt):** `GPIO 21`.
 * **Begründung & Korrektur:**

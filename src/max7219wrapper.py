@@ -6,6 +6,10 @@ import max7219
 
 from characters import FONT_3X5, FONT_5X7
 
+## Eigene Kopie: die _-Konstanten in max7219.py sind const() und damit in
+## MicroPython keine Modulattribute.
+_REG_SHUTDOWN = 0x0C
+
 ## 4 Module à 8x8 Pixel = 32 x 8 (BxH)
 # self.display = max7219.Matrix8x8(self.spi, self.cs, self.num_modules)
 # self.display.brightness(self.brightness_level)
@@ -33,7 +37,8 @@ class Max7219Matrix(max7219.Matrix8x8):
         * cs: Chip-Select-Pin
         * num_modules: Anzahl kaskadierter 8x8-Module
         * modules_per_row: Anzahl Module pro physischer Zeile; Standard ist alle Module in einer Zeile
-        * power_pin: Optionaler GPIO zum Schalten der Versorgung
+        * power_pin: Optionaler GPIO zum Schalten der Versorgung (externe
+          Schaltung nötig); ohne Schaltung reicht power() über das Shutdown-Register
         * brightness_level: Helligkeit des Displays (0-15)
 
         Returns
@@ -124,6 +129,20 @@ class Max7219Matrix(max7219.Matrix8x8):
     def clear(self) -> None:
         """Alias für clear_display()."""
         self.clear_display()
+
+    ##--------------------------------------------------------------------------
+    def power(self, on: bool) -> None:
+        """Schaltet die Anzeige über das Shutdown-Register ein oder aus.
+
+        Parameter
+        ---------
+        * on: True = Anzeige an, False = Shutdown
+
+        Returns
+        -------
+        * None
+        """
+        self._write(_REG_SHUTDOWN, 1 if on else 0)
 
     ##--------------------------------------------------------------------------
     def _draw_glyph(self, ch: str, x: int, y: int, font_dict: "dict | str | None") -> None:

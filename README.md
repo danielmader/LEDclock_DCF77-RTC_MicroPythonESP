@@ -32,7 +32,7 @@ JSON-Dateien mit auf das Gerät zu kopieren. Für Sonderaufbauten kann eine Date
 | MAX7219               | DIN (MOSI)  | GPIO19       | GPIO42           | S3: GPIO19/20 sind USB! |
 |                       | SCLK        | GPIO5        | GPIO1            | |
 |                       | CS          | GPIO18       | GPIO2            | |
-| MAX7219 Power ON/OFF  | GPIO out    | –            | GPIO21           | optional (`null` in JSON = nicht beschaltet) |
+| MAX7219 Power ON/OFF  | GPIO out    | –            | –                | kein Schalter; Anzeige aus per Shutdown-Register: `display.power(False)` |
 | Status-LED            | GPIO out    | GPIO2        | –                | S3-DevKit hat nur RGB-LED (GPIO48) |
 
 Wichtige Hinweise zum ESP32-S3 (Details in `hardware/Pinout Proposal.md`):
