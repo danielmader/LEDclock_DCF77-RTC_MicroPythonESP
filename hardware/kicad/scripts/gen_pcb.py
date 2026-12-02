@@ -22,6 +22,7 @@ def mm(gx, gy):
     return pcbnew.VECTOR2I_MM(OX + gx * P, OY + gy * P)
 
 
+pcbnew.KIID.SeedGenerator({"A": 1, "B": 2}[spec["variant"]])  # same UUIDs on every run
 board = pcbnew.NewBoard(OUT)
 nets = {}
 
