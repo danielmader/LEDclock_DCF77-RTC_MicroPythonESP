@@ -54,12 +54,11 @@ Weitere Variablen (`KICAD_SYMBOL_DIR`, `STOCK_FP_DIR`, `WORK`) stehen oben in `g
 3. `build_sch.py <sch> all|A|B`: Schaltpläne über `kicad_mcp.sch_edit`, danach ERC.
 4. `boards.py`: Pad-Positionen und Netze je Platine, plus Prüfung „Layout gegen Schaltplan“
    (`python3 boards.py layout.json` zeigt Kurzschlüsse und Unterbrechungen der Original-Layouts).
-5. `s3_fixes.py`: Korrekturen am S3-Layout (siehe unten), mit kleinem Raster-Router.
-6. `make_spec.py`: verknüpft Layout und Netzliste; bricht ab, wenn ein Pad im Layout ein anderes
+5. `make_spec.py`: verknüpft Layout und Netzliste; bricht ab, wenn ein Pad im Layout ein anderes
    Netz hat als im Schaltplan.
-7. `gen_pcb.py` (läuft mit `pcbnew`): baut die Platine.
-8. `project_settings.py`: DRC-Regeln für Lochraster und Netzfarben in `.kicad_pro`/`.kicad_prl`.
-9. `render_wiring.py`: farbiger Verdrahtungsplan. Danach DRC mit Schaltplan-Parität.
+6. `gen_pcb.py` (läuft mit `pcbnew`): baut die Platine.
+7. `project_settings.py`: DRC-Regeln für Lochraster und Netzfarben in `.kicad_pro`/`.kicad_prl`.
+8. `render_wiring.py`: farbiger Verdrahtungsplan. Danach DRC mit Schaltplan-Parität.
 
 ## Wie die Lochrasterplatine in KiCad abgebildet ist
 
@@ -81,8 +80,9 @@ Kathoden von D1/D2 sind Warnungen.
 
 ## Korrekturen am ESP32-S3-Layout
 
-Die Prüfung in Schritt 4 hat im Entwurf für die S3-Platine diese Fehler gefunden; `s3_fixes.py`
-behebt sie:
+Die Prüfung in Schritt 4 hat im Entwurf für die S3-Platine diese Fehler gefunden. Bis 2026-12-02
+hat ein eigenes Skript (`s3_fixes.py`) sie beim Generieren behoben; seitdem stehen die korrigierten
+Drähte direkt in `Board Layouts.svg` (Mad, 2026-12-02: die SVG zeigt, was gelötet wird).
 
 1. SHT31-VCC hing am RTC_VDD-Draht hinter den Dioden. Jetzt kommt er von +3V3 an der Anode von D2.
 2. Der GND-Draht für MAX7219/RTC begann neben GPIO38 (Pin 35) statt an GND. Er läuft jetzt von der

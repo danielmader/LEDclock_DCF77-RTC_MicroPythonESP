@@ -1,4 +1,4 @@
-"""Combine layout (SVG), schematic netlist and fixes into a board spec for gen_pcb.py.
+"""Combine layout (SVG) and schematic netlist into a board spec for gen_pcb.py.
 
 Usage: make_spec.py <layout.json> <variant A|B> <netlist.xml> <out spec.json>
 """
@@ -9,16 +9,12 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 ARGS = sys.argv[1:]
 from boards import BRIDGES, analyse, board_s3, board_wroom, wires_of  # noqa: E402
-from s3_fixes import fixed_s3_wires  # noqa: E402
 
 layout = json.load(open(ARGS[0]))
 variant = ARGS[1]
 page = {"A": "ESP-WROOM-32", "B": "ESP32-S3-WROOM-1"}[variant]
 pads = board_wroom() if variant == "A" else board_s3()
-if variant == "A":
-    wires, notes = wires_of(layout[page]), []
-else:
-    wires, notes = fixed_s3_wires(layout)
+wires, notes = wires_of(layout[page]), []
 
 # --- schematic netlist
 root = ET.parse(ARGS[2]).getroot()
@@ -77,8 +73,8 @@ spec = {
     "variant": variant,
     "notes": notes,
     "components": [],
-    "wires": [{"net": RAW[wire_net[i]], "color": w["color"], "pts": w["pts"], "layer": layer[i],
-               "fixed": bool(w.get("fixed"))} for i, w in enumerate(wires)],
+    "wires": [{"net": RAW[wire_net[i]], "color": w["color"], "pts": w["pts"], "layer": layer[i]}
+              for i, w in enumerate(wires)],
     "vias": [],
     "bridges": [],
     "shapes": [s for s in layout[page].get("shapes", []) if s["layer"] not in ("Lines",) and s["fill"] != "#ff00ff"],

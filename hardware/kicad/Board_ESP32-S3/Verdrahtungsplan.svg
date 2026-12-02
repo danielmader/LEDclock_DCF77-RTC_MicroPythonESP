@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="226.8mm" height="136.4mm" viewBox="-8 -4 226.78 136.40">
-<rect x="-8" y="-4" width="226.78" height="136.40" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="226.8mm" height="98.9mm" viewBox="-8 -4 226.78 98.90">
+<rect x="-8" y="-4" width="226.78" height="98.90" fill="#ffffff"/>
 <rect x="0" y="0" width="144.78" height="88.9" fill="#ffccaa"/>
 <circle cx="2.54" cy="2.54" r="0.45" fill="#ffffff" stroke="none" stroke-width="0.0"/>
 <circle cx="2.54" cy="5.08" r="0.45" fill="#ffffff" stroke="none" stroke-width="0.0"/>
@@ -1957,6 +1957,10 @@
 <polyline points="134.62,83.82 132.08,83.82" fill="none" stroke="#ffff00" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="134.62,30.48 132.08,30.48" fill="none" stroke="#ffff00" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="129.54,35.56 132.08,35.56" fill="none" stroke="#a0522d" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
+<polyline points="58.42,76.20 55.88,76.20" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
+<polyline points="129.54,68.58 132.08,68.58" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
+<polyline points="127.00,68.58 124.46,68.58" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
+<polyline points="129.54,68.58 132.08,68.58" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="58.42,33.02 55.88,33.02" fill="none" stroke="#008080" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="68.58,15.24 68.58,12.70" fill="none" stroke="#008080" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="83.82,38.10 81.28,38.10" fill="none" stroke="#008000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
@@ -1967,14 +1971,10 @@
 <polyline points="129.54,86.36 132.08,86.36" fill="none" stroke="#00ff00" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="58.42,60.96 55.88,60.96" fill="none" stroke="#ffff00" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="129.54,83.82 132.08,83.82" fill="none" stroke="#ffff00" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
-<polyline points="58.42,76.20 55.88,76.20" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
-<polyline points="129.54,68.58 132.08,68.58" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
-<polyline points="127.00,68.58 124.46,68.58" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
-<polyline points="129.54,68.58 132.08,68.58" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="134.62,66.04 132.08,66.04" fill="none" stroke="#000000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="68.58,25.40 68.58,27.94" fill="none" stroke="#ff6600" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
-<polyline points="124.46,81.28 124.46,76.20" fill="none" stroke="#000000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="127.00,68.58 129.54,68.58" fill="none" stroke="#ff0000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
+<polyline points="124.46,81.28 124.46,76.20" fill="none" stroke="#000000" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" stroke-dasharray="0.8,0.6"/>
 <polyline points="104.14,60.96 93.98,50.80 93.98,45.72" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <polyline points="104.14,60.96 93.98,50.80 93.98,45.72" fill="none" stroke="#808000" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <polyline points="83.82,33.02 106.68,55.88 127.00,55.88 129.54,58.42" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
@@ -2003,6 +2003,8 @@
 <polyline points="134.62,83.82 137.16,81.28 137.16,33.02 134.62,30.48" fill="none" stroke="#ffff00" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <polyline points="93.98,35.56 129.54,35.56" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <polyline points="93.98,35.56 129.54,35.56" fill="none" stroke="#a0522d" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<polyline points="58.42,76.20 76.20,76.20 76.20,17.78 124.46,17.78 124.46,63.50 129.54,68.58" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<polyline points="58.42,76.20 76.20,76.20 76.20,17.78 124.46,17.78 124.46,63.50 129.54,68.58" fill="none" stroke="#ff0000" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <polyline points="58.42,33.02 66.04,25.40 66.04,17.78 68.58,15.24" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <polyline points="58.42,33.02 66.04,25.40 66.04,17.78 68.58,15.24" fill="none" stroke="#008080" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <polyline points="83.82,38.10 106.68,60.96 119.38,60.96 127.00,60.96 129.54,63.50" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
@@ -2017,8 +2019,6 @@
 <polyline points="58.42,53.34 68.58,53.34 68.58,86.36 129.54,86.36" fill="none" stroke="#00ff00" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <polyline points="58.42,60.96 71.12,60.96 71.12,83.82 129.54,83.82" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <polyline points="58.42,60.96 71.12,60.96 71.12,83.82 129.54,83.82" fill="none" stroke="#ffff00" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<polyline points="58.42,76.20 76.20,76.20 76.20,17.78 124.46,17.78 124.46,63.50 129.54,68.58" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<polyline points="58.42,76.20 76.20,76.20 76.20,17.78 124.46,17.78 124.46,63.50 129.54,68.58" fill="none" stroke="#ff0000" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <circle cx="83.82" cy="33.02" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="129.54" cy="58.42" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="73.66" cy="25.40" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
@@ -2043,6 +2043,8 @@
 <circle cx="134.62" cy="83.82" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="134.62" cy="30.48" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="129.54" cy="35.56" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
+<circle cx="58.42" cy="76.20" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
+<circle cx="129.54" cy="68.58" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="58.42" cy="33.02" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="68.58" cy="15.24" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="83.82" cy="38.10" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
@@ -2053,8 +2055,6 @@
 <circle cx="129.54" cy="86.36" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="58.42" cy="60.96" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="129.54" cy="83.82" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
-<circle cx="58.42" cy="76.20" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
-<circle cx="129.54" cy="68.58" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="134.62" cy="66.04" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="68.58" cy="25.40" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
 <circle cx="124.46" cy="81.28" r="0.55" fill="none" stroke="#000000" stroke-width="0.25"/>
@@ -2188,20 +2188,4 @@
 <text x="158.78" y="62.80" font-family="DejaVu Sans, sans-serif" font-size="2.3" text-anchor="start" font-weight="normal" fill="#000">Lötbrücke unten</text>
 <circle cx="153.98" cy="65.60" r="0.55" fill="none" stroke="#000" stroke-width="0.25"/>
 <text x="158.78" y="66.40" font-family="DejaVu Sans, sans-serif" font-size="2.3" text-anchor="start" font-weight="normal" fill="#000">Loch mit Drahtende</text>
-<text x="150.78" y="72.40" font-family="DejaVu Sans, sans-serif" font-size="2.3" text-anchor="start" font-weight="bold" fill="#000">Korrekturen gegenüber dem Entwurf:</text>
-<text x="150.78" y="75.60" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">- SHT31-VCC hing am RTC_VDD-Draht (hinter </text>
-<text x="150.78" y="78.80" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  den Dioden): jetzt +3V3 von der Anode D2 </text>
-<text x="150.78" y="83.60" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">- GND-Draht MAX7219/RTC begann neben GPIO38 </text>
-<text x="150.78" y="86.80" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  (U2.35): jetzt von RTC-GND ueber </text>
-<text x="150.78" y="90.00" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  MAX7219-GND bis SHT31-GND </text>
-<text x="150.78" y="94.80" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">- C1-Anschluss an den orangen Draht entfernt </text>
-<text x="150.78" y="98.00" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  (C1 liegt jetzt an +5V) </text>
-<text x="150.78" y="102.80" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">- CS-Draht lief diagonal ueber das </text>
-<text x="150.78" y="106.00" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  Anoden-Loetauge von D1 (37,18): jetzt erst </text>
-<text x="150.78" y="109.20" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  waagerecht, Diagonale kreuzt die </text>
-<text x="150.78" y="112.40" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  Diodenreihe bei (37,15) </text>
-<text x="150.78" y="117.20" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">- Neuer +5V-Draht von U2 5V0 zu MAX7219 VCC: </text>
-<text x="150.78" y="120.40" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  [[23, 30], [30, 30], [30, 7], [49, 7], </text>
-<text x="150.78" y="123.60" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  [49, 25], [51, 27]]; C1 per Brücke </text>
-<text x="150.78" y="126.80" font-family="DejaVu Sans, sans-serif" font-size="2.0" text-anchor="start" font-weight="normal" fill="#000">  angeschlossen </text>
 </svg>
