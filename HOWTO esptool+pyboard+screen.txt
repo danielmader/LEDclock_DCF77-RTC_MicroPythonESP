@@ -1,1 +1,0 @@
-../tools+drivers/HOWTO esptool+pyboard+screen.txt
