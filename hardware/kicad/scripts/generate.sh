@@ -14,8 +14,8 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJ="$(dirname "$HERE")"                       # .../hardware/LEDclock_DCF77-RTC-BAT
-SVG="$(dirname "$PROJ")/Board Layouts.svg"
+PROJ="$(dirname "$HERE")"                       # .../hardware/kicad
+SVG="$(dirname "$PROJ")/drawings/Board Layouts.svg"
 KICAD_MCP_DIR="${KICAD_MCP_DIR:-$HOME/Making/GH_KiCad_MCP}"
 FLATPAK_LIBS=/var/lib/flatpak/runtime/org.kicad.KiCad.Library.Symbols/x86_64/stable/active/files/symbols
 KICAD_SYMBOL_DIR="${KICAD_SYMBOL_DIR:-$( [ -d "$FLATPAK_LIBS" ] && echo "$FLATPAK_LIBS" || echo /usr/share/kicad/symbols )}"
@@ -41,6 +41,8 @@ build() {  # <schematic> <variant>
 }
 build "$PROJ/LEDclock_DCF77-RTC-BAT.kicad_sch" all
 for V in A B; do build "$PROJ/${BOARD[$V]}.kicad_sch" "$V"; done
+# overview schematic as SVG for the README
+"$KICAD_CLI" sch export svg -e -o "$PROJ" "$PROJ/LEDclock_DCF77-RTC-BAT.kicad_sch" >/dev/null 2>&1
 
 echo "== perfboards"
 for V in A B; do

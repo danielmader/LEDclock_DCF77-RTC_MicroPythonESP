@@ -35,7 +35,7 @@ JSON-Dateien mit auf das Gerät zu kopieren. Für Sonderaufbauten kann eine Date
 | MAX7219 Power ON/OFF  | GPIO out    | –            | –                | kein Schalter; Anzeige aus per Shutdown-Register: `display.power(False)` |
 | Status-LED            | GPIO out    | GPIO2        | –                | S3-DevKit hat nur RGB-LED (GPIO48) |
 
-Wichtige Hinweise zum ESP32-S3 (Details in `hardware/Pinout Proposal.md`):
+Wichtige Hinweise zum ESP32-S3 (Details in `doc/pinout.md`):
 
 * **GPIO19/20** sind das native USB-Interface — nicht extern beschalten.
 * **GPIO0** ist Strapping-Pin (Bootloader) — nicht als Power-Control verwenden.
@@ -76,10 +76,11 @@ Anschlüsse am Beispiel ESP-WROOM-32 (beim ESP32-S3: SDA = GPIO8, SCL = GPIO9):
 Schaltbild Peripherie (ohne Backup-Batterie)
 --------------------------------------------
 
-Verdrahtungspläne für beide Boards liegen in `hardware/`:
+Anschlusspläne für beide Boards liegen in `hardware/drawings/` (Aufbau des Ordners: [hardware/README.md](./hardware/README.md)):
 
-* [Wiring Diagram ESP-WROOM-32](./hardware/Wiring%20Diagram_ESP-WROOM-32.png) ([PDF](./hardware/Wiring%20Diagram_ESP-WROOM-32.pdf))
-* [Wiring Diagram ESP32-S3-WROOM-1](./hardware/Wiring%20Diagram_ESP32-S3-WROOM-1.png) ([PDF](./hardware/Wiring%20Diagram_ESP32-S3-WROOM-1.pdf))
+* [Wiring Diagram ESP-WROOM-32](./hardware/drawings/Wiring%20Diagram_ESP-WROOM-32.png) ([PDF](./hardware/drawings/Wiring%20Diagram_ESP-WROOM-32.pdf))
+* [Wiring Diagram ESP32-S3-WROOM-1](./hardware/drawings/Wiring%20Diagram_ESP32-S3-WROOM-1.png) ([PDF](./hardware/drawings/Wiring%20Diagram_ESP32-S3-WROOM-1.pdf)) —
+  Stand 2026-08-01; „MAX7219 OFF“ an GPIO21 ist entfallen
 
 ASCII-Übersicht am Beispiel ESP-WROOM-32:
 
@@ -317,14 +318,19 @@ Pinouts
 Lochrasterplatinenlayout
 ------------------------
 
-![Schaltplan](./hardware/LEDclock_DCF77-RTC-BAT_Schematic_2026-08-01.png)
+Schaltplan und Lötpläne erzeugt `hardware/kicad/scripts/generate.sh` aus `hardware/drawings/Board Layouts.svg`.
+Die Lötpläne gibt es auch als PDF im Maßstab 1:1.
 
-![Board Layout ESP-WROOM-32](./hardware/Board%20Layout_ESP-WROOM-32.png)
+![Schaltplan](./hardware/kicad/LEDclock_DCF77-RTC-BAT.svg)
 
-![Board Layout ESP32-S3-WROOM-1](./hardware/Board%20Layout_ESP32-S3-WROOM-1.png)
+![Verdrahtungsplan ESP-WROOM-32](./hardware/kicad/Board_ESP-WROOM-32/Verdrahtungsplan.png)
+([PDF](./hardware/kicad/Board_ESP-WROOM-32/Verdrahtungsplan.pdf))
 
-![Grundriss](./hardware/PXL_20260505_182216006.jpg)
+![Verdrahtungsplan ESP32-S3-WROOM-1](./hardware/kicad/Board_ESP32-S3/Verdrahtungsplan.png)
+([PDF](./hardware/kicad/Board_ESP32-S3/Verdrahtungsplan.pdf))
 
-![Bestückung](./hardware/PXL_20260510_183133264.jpg)
+![Grundriss](./hardware/photos/PXL_20260505_182216006.jpg)
 
-![Bestückung](./hardware/PXL_20260510_183204663.jpg)
+![Bestückung](./hardware/photos/PXL_20260510_183133264.jpg)
+
+![Bestückung](./hardware/photos/PXL_20260510_183204663.jpg)

@@ -2,7 +2,7 @@
 
 Diese Skripte erzeugen das KiCad-Projekt aus zwei Quellen:
 
-- **`../../Board Layouts.svg`**: die Inkscape-Zeichnungen der beiden Lochrasterplatinen
+- **`../../drawings/Board Layouts.svg`**: die Inkscape-Zeichnungen der beiden Lochrasterplatinen
   (Bauteilpositionen und Drähte auf dem 2,54-mm-Raster)
 - **den Netzen des EasyEDA-Schaltplans**, fest in `build_sch.py` und `boards.py` hinterlegt
 
@@ -16,6 +16,7 @@ Das Skript erzeugt bzw. überschreibt:
 |---|---|
 | `LEDclock.kicad_sym`, `LEDclock.pretty/` | Projektsymbole und -Footprints (Devboard-Sockel, RTC-Modul, CR2032-Halter, C 7,62 mm) |
 | `LEDclock_DCF77-RTC-BAT.kicad_sch` | Übersichtsschaltplan mit beiden Varianten |
+| `LEDclock_DCF77-RTC-BAT.svg` | Übersichtsschaltplan als Bild (für das README) |
 | `Board_ESP-WROOM-32/…` | Schaltplan und Platine Variante A (NodeMCU-32S) |
 | `Board_ESP32-S3/…` | Schaltplan und Platine Variante B (ESP32-S3-DevKitC-1) |
 | `Board_*/Verdrahtungsplan.svg/.png/.pdf` | farbiger Verdrahtungsplan zum Löten; das PDF ist 1:1 (bei 100 % gedruckt passt das Lochraster) |
