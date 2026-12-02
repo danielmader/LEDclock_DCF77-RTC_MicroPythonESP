@@ -51,6 +51,11 @@ Für die Übertragung an die LED-Matrix werden MOSI (Data), SCLK (Clock) und CS 
   * **Warum nicht GPIO 19, 20, 21 vom alten Board?** Beim ESP32-S3 sind GPIO 19 (`USB_D-`) und GPIO 20 (`USB_D+`) für das native USB-Interface reserviert. Eine Belegung führt zu Konflikten beim Flashen und Debuggen.
   * **Warum GPIO 1, 2, 42?** Diese Pins liegen auf der rechten Board-Seite direkt nebeneinander und bieten eine hervorragende Platine-Leitungsführung. Es handelt sich um vollwertige Digital-IOs ohne störende Strapping- oder System-Konflikte.
 
+> **Entscheidung 2026-12-02 (Mad):** Auf Board 2 (ESP32-S3) laufen MOSI, CS und SCLK über einen
+> 74HCT125 an 5 V zum MAX7219 (Kanal 1 = CS, 2 = MOSI, 3 = SCLK, Kanal 4 unbenutzt). Grund: Der
+> MAX7219 läuft an 5 V, der ESP liefert 3,3-V-Pegel; mit Board 1 flackert die Anzeige leicht. Der
+> 74HCT125 erkennt ab 2 V ein HIGH (TI SCLS069G, VCC 4,5-5,5 V).
+
 ---
 
 ## 5. Display-Schalter (MAX7219 Power Cutoff / OFF)

@@ -41,12 +41,24 @@ def board_wroom():
     return pads
 
 
+# 74HCT125 level shifter of board B (TI SCLS069G): 1A..4A in, 1Y..4Y out, OE active low.
+# Channel 1 = CS, 2 = MOSI, 3 = SCLK; channel 4 unused (input and OE at GND, 4Y open).
+U4_NETS = {1: "GND", 2: "CS", 3: "CS_5V", 4: "GND", 5: "MOSI", 6: "MOSI_5V", 7: "GND",
+           8: "SCLK_5V", 9: "SCLK", 10: "GND", 11: None, 12: "GND", 13: "GND", 14: "+5V"}
+TO_5V = {"MOSI": "MOSI_5V", "CS": "CS_5V", "SCLK": "SCLK_5V"}
+
+
 def board_s3():
-    pads = common(41, "+5V")
+    # J4 gets the 5 V signals from the level shifter
+    pads = [(r, n, pos, TO_5V.get(net, net) if r == "J4" else net) for r, n, pos, net in common(41, "+5V")]
     pads += [("U2", str(n), (22, 9 + n), U2_NETS.get(n)) for n in range(1, 23)]
     pads += [("U2", str(44 - k), (32, 10 + k), U2_NETS.get(44 - k)) for k in range(22)]
     pads += [("R7", "1", (27, 11), "+3V3"), ("R7", "2", (27, 15), "SDA"),
              ("R6", "1", (28, 11), "+3V3"), ("R6", "2", (28, 15), "SCL")]
+    # U4 (DIP-14), top view: pins 1..7 left to right in row 19, pins 14..8 in row 16
+    pads += [("U4", str(n), (39 + n, 19), U4_NETS[n]) for n in range(1, 8)]
+    pads += [("U4", str(n), (54 - n, 16), U4_NETS[n]) for n in range(8, 15)]
+    pads += [("C2", "1", (39, 16), "+5V"), ("C2", "2", (39, 18), "GND")]
     return pads
 
 
@@ -64,7 +76,11 @@ def norm(c):
 
 # pads connected inside a dev board / module (KiCad: jumper pad groups)
 INTERNAL = {"U1": [["14", "20", "26"]], "U2": [["22", "23", "24", "44"], ["1", "2"]]}
-BRIDGES = {"ESP-WROOM-32": [("R3", "2", "U1", "33")], "ESP32-S3-WROOM-1": []}
+BRIDGES = {"ESP-WROOM-32": [("R3", "2", "U1", "33")],
+           # underside of U4: C2 to VCC and GND, then one zigzag wire across all GND/OE pins and 4A
+           "ESP32-S3-WROOM-1": [("C2", "1", "U4", "14"), ("C2", "2", "U4", "1"), ("U4", "1", "U4", "13"),
+                                ("U4", "13", "U4", "12"), ("U4", "12", "U4", "4"), ("U4", "4", "U4", "10"),
+                                ("U4", "10", "U4", "7")]}
 
 
 def wires_of(page):

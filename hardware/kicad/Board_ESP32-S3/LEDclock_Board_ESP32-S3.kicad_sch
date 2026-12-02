@@ -3522,6 +3522,405 @@
 			(embedded_fonts no)
 		)
 		(symbol
+			"LEDclock:74HCT125"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property
+				"Reference"
+				"U"
+				(at 0 16.51 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"74HCT125"
+				(at 0 -13.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				"Package_DIP:DIP-14_W7.62mm"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				"https://www.ti.com/lit/ds/symlink/sn74hct125.pdf"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Quad bus buffer with 3-state outputs, TTL-level inputs (3.3 V logic to 5 V)"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"buffer level shifter HCT"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"74HCT125_0_1"
+				(rectangle
+					(start -7.62 15.24)
+					(end 7.62 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol
+				"74HCT125_1_1"
+				(pin
+					input
+					line
+					(at -10.16 12.7 0)
+					(length 2.54)
+					(name
+						"1A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 10.16 0)
+					(length 2.54)
+					(name
+						"2A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 7.62 0)
+					(length 2.54)
+					(name
+						"3A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name
+						"4A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 0.0 0)
+					(length 2.54)
+					(name
+						"~{1OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name
+						"~{2OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name
+						"~{3OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 -7.62 0)
+					(length 2.54)
+					(name
+						"~{4OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					power_in
+					line
+					(at -10.16 -10.16 0)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name
+						"1Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 10.16 180)
+					(length 2.54)
+					(name
+						"2Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name
+						"3Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name
+						"4Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					power_in
+					line
+					(at 10.16 -10.16 180)
+					(length 2.54)
+					(name
+						"VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
 			"power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -7140,7 +7539,7 @@
 		(uuid "1da23ce0-a1ea-5b01-9909-45a19e16e5a1")
 	)
 	(label
-		"MOSI"
+		"MOSI_5V"
 		(at 340.36 175.26 180.0)
 		(effects
 			(font
@@ -7162,7 +7561,7 @@
 		(uuid "647bd687-1b38-5ef3-ba40-34e5d2c10d5d")
 	)
 	(label
-		"CS"
+		"CS_5V"
 		(at 340.36 177.8 180.0)
 		(effects
 			(font
@@ -7184,7 +7583,7 @@
 		(uuid "f7151977-7acd-5dea-8f39-4e5ddaad044c")
 	)
 	(label
-		"SCLK"
+		"SCLK_5V"
 		(at 340.36 180.34 180.0)
 		(effects
 			(font
@@ -7454,6 +7853,1153 @@
 		)
 	)
 	(symbol
+		(lib_id "LEDclock:74HCT125")
+		(at 264.16 134.62 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "33637e2f-a714-5e8b-b626-6cf94df02354")
+		(property
+			"Reference"
+			"U4"
+			(at 264.16 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"74HCT125"
+			(at 264.16 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Package_DIP:DIP-14_W7.62mm"
+			(at 264.16 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 264.16 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 264.16 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"2"
+			(uuid "b52e26cf-debb-5549-a4d4-1daecbf9776e")
+		)
+		(pin
+			"5"
+			(uuid "10e0c5fc-7f36-586f-b03a-f1033902ec00")
+		)
+		(pin
+			"9"
+			(uuid "49a94000-b1f1-51b3-9197-31f86908ef09")
+		)
+		(pin
+			"12"
+			(uuid "d83dc857-3f69-5c5f-8ff2-0133622aa902")
+		)
+		(pin
+			"1"
+			(uuid "8341dcb1-2994-5a82-bed1-aa23ad89bec6")
+		)
+		(pin
+			"4"
+			(uuid "4606501d-6631-5962-965a-101132a49570")
+		)
+		(pin
+			"10"
+			(uuid "17a73389-ce10-5e2b-adab-15cb5a134ea5")
+		)
+		(pin
+			"13"
+			(uuid "f396d949-fb72-5f37-9ab0-2ed9424c7f12")
+		)
+		(pin
+			"7"
+			(uuid "f773fb80-8b95-5282-8ab0-d5424cfe08c7")
+		)
+		(pin
+			"3"
+			(uuid "6732975d-4161-54d3-a791-047d7acad994")
+		)
+		(pin
+			"6"
+			(uuid "cc366979-54ed-53f8-8d3f-e9293b74f2b8")
+		)
+		(pin
+			"8"
+			(uuid "a0045bf7-0da3-5954-9e0c-56ffaf432b04")
+		)
+		(pin
+			"11"
+			(uuid "1d58e762-6ba1-5d36-8de4-a6663f95c545")
+		)
+		(pin
+			"14"
+			(uuid "6da76356-9ddd-58e7-964b-1b1fe1585199")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 121.92)
+			(xy 248.92 121.92)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "082bbeca-12b7-5633-ac10-dd1ddb5de41f")
+	)
+	(label
+		"CS"
+		(at 248.92 121.92 180.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bee354d6-8f8a-5db0-b3d4-20be2aa5f445")
+	)
+	(wire
+		(pts
+			(xy 254.0 124.46)
+			(xy 248.92 124.46)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "298d8279-d45b-593c-b0fe-1a74cb6d31df")
+	)
+	(label
+		"MOSI"
+		(at 248.92 124.46 180.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bbe74038-b1ea-5359-a728-7cb667bf251d")
+	)
+	(wire
+		(pts
+			(xy 254.0 127.0)
+			(xy 248.92 127.0)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "ef5b465f-3a58-5912-b3d1-014c63801d24")
+	)
+	(label
+		"SCLK"
+		(at 248.92 127.0 180.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f350607c-4845-543a-ab27-a728b43b1cfa")
+	)
+	(wire
+		(pts
+			(xy 254.0 129.54)
+			(xy 251.46 129.54)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "e54c32f1-dedc-502f-888d-de0c59458433")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 129.54 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "f496f685-2712-5417-ad2d-157bac567651")
+		(property
+			"Reference"
+			"#PWR23"
+			(at 251.46 126.99999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "883a4b60-8d43-5043-877a-c4760d3dacdf")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 134.62)
+			(xy 251.46 134.62)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "7bf57ee8-07ed-57d7-b07f-449dfdbe6aa7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 134.62 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "6f51f5dc-65f8-5bf0-a1c9-d51fcfb8784e")
+		(property
+			"Reference"
+			"#PWR24"
+			(at 251.46 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "6de7b8d3-6b6a-5f9e-8118-f06f01f1aa4f")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 137.16)
+			(xy 251.46 137.16)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "c111bd75-d038-5c68-b60f-311c2b6e902c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 137.16 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "5613fb4e-9169-5c08-b9e8-e5835d3776e0")
+		(property
+			"Reference"
+			"#PWR25"
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 137.16 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "24af7354-4af2-54fe-93d2-e1491df69f2b")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 139.7)
+			(xy 251.46 139.7)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "6b2cefac-964e-54ad-9f07-5a0c00cf6062")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 139.7 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "3dbbb7fe-82d7-5090-bd2a-14f80617a675")
+		(property
+			"Reference"
+			"#PWR26"
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 139.7 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "0f182fe5-fc22-56c0-986b-c84e82a7c9cd")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 142.24)
+			(xy 251.46 142.24)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "07074952-a3a8-596f-87fe-896e2e781a26")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 142.24 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "69406e0f-afb2-53ba-8096-506009ac0f8f")
+		(property
+			"Reference"
+			"#PWR27"
+			(at 251.46 139.70000000000002 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 142.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "b578dfaa-5a33-5c30-9e34-a41793644f6e")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 144.78)
+			(xy 251.46 144.78)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "eb8f7233-5244-5e28-900d-d33ea83e7c77")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 144.78 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "2bd01d96-86b5-5b14-bf5b-01e75dfdb6cb")
+		(property
+			"Reference"
+			"#PWR28"
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "fcb56f9c-3afd-5fc0-9e96-97bca8001d8f")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 274.32 121.92)
+			(xy 279.4 121.92)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "1ca947a6-bf67-5dc9-a83f-e33d527e1c51")
+	)
+	(label
+		"CS_5V"
+		(at 279.4 121.92 0.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d0b77cfc-7678-5775-b8ea-301b5b4f4858")
+	)
+	(wire
+		(pts
+			(xy 274.32 124.46)
+			(xy 279.4 124.46)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "29a35892-e894-5297-bd27-dac8b46879ef")
+	)
+	(label
+		"MOSI_5V"
+		(at 279.4 124.46 0.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b07af37a-fe89-552f-a878-b29c9c5a71ec")
+	)
+	(wire
+		(pts
+			(xy 274.32 127.0)
+			(xy 279.4 127.0)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "45a84aaa-a46d-5a5d-a9f4-2f7979626d15")
+	)
+	(label
+		"SCLK_5V"
+		(at 279.4 127.0 0.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6ddddec-3ce8-5fb4-b4c4-66c23efc37ac")
+	)
+	(no_connect
+		(at 274.32 129.54)
+		(uuid "c877c196-6f59-548d-91e1-cfb9fc7256c9")
+	)
+	(wire
+		(pts
+			(xy 274.32 144.78)
+			(xy 276.86 144.78)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "7917b230-8b2e-5c44-a40b-674839ebf89c")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 276.86 144.78 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9162e00a-c180-5445-9e2b-0303b835af94")
+		(property
+			"Reference"
+			"#PWR29"
+			(at 276.86 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"+5V"
+			(at 282.11 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 276.86 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 276.86 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 276.86 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "b89c91e2-31ee-565b-aead-bebdfd615b1e")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 299.72 134.62 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "08cf19df-03da-58ab-b17e-ac88f71bb62e")
+		(property
+			"Reference"
+			"C2"
+			(at 300.355 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"100nF"
+			(at 300.355 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LEDclock:C_P5.08mm"
+			(at 299.72 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 299.72 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 299.72 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "4a9f0939-8a9c-5826-b6d2-22573ba9e1aa")
+		)
+		(pin
+			"2"
+			(uuid "5e358178-5ceb-596f-a3e5-b1da86fdf0c3")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 130.81)
+			(xy 299.72 128.27)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "9de76237-f275-54e0-81fc-f8d8abfa1752")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 299.72 128.27 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "1f2650e7-ff4f-593e-93f6-a369a6a3bbb8")
+		(property
+			"Reference"
+			"#PWR30"
+			(at 299.72 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"+5V"
+			(at 299.72 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 299.72 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 299.72 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 299.72 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "7c3eb9d3-a6ba-5e3d-be5e-95ec3b78f6c9")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 138.43)
+			(xy 299.72 140.97)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "ea651791-3165-503c-ae89-f256ddd04ecd")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 140.97 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "c8b05360-1eb1-5472-a9eb-19d208d1daa6")
+		(property
+			"Reference"
+			"#PWR31"
+			(at 299.72 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 299.72 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 299.72 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 299.72 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 299.72 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "4f4a5126-dac1-5916-93ea-de8d6adc3c00")
+		)
+		(instances
+			(project
+				"LEDclock_Board_ESP32-S3"
+				(path
+					"/7710f295-05b7-4e7d-ac59-529675901cd7"
+					(reference "#PWR31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 187.96 233.68 0.0)
 		(unit 1)
@@ -7461,7 +9007,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "33637e2f-a714-5e8b-b626-6cf94df02354")
+		(uuid "eb466656-c351-5773-928e-4f98537148bb")
 		(property
 			"Reference"
 			"#FLG01"
@@ -7518,7 +9064,7 @@
 		)
 		(pin
 			"1"
-			(uuid "b52e26cf-debb-5549-a4d4-1daecbf9776e")
+			(uuid "33870775-c8bb-581a-95e1-52f583914ff1")
 		)
 		(instances
 			(project
@@ -7539,10 +9085,10 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "10e0c5fc-7f36-586f-b03a-f1033902ec00")
+		(uuid "dd41639b-b0f2-5751-8ed3-227b4c70ff34")
 		(property
 			"Reference"
-			"#PWR23"
+			"#PWR32"
 			(at 187.96 231.14000000000001 0)
 			(effects
 				(font
@@ -7596,14 +9142,14 @@
 		)
 		(pin
 			"1"
-			(uuid "49a94000-b1f1-51b3-9197-31f86908ef09")
+			(uuid "37486319-0865-58c4-aebf-ef00cd179817")
 		)
 		(instances
 			(project
 				"LEDclock_Board_ESP32-S3"
 				(path
 					"/7710f295-05b7-4e7d-ac59-529675901cd7"
-					(reference "#PWR23")
+					(reference "#PWR32")
 					(unit 1)
 				)
 			)
@@ -7617,7 +9163,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d83dc857-3f69-5c5f-8ff2-0133622aa902")
+		(uuid "4762f2f1-234b-5702-95b2-16c25c016aed")
 		(property
 			"Reference"
 			"#FLG02"
@@ -7674,7 +9220,7 @@
 		)
 		(pin
 			"1"
-			(uuid "8341dcb1-2994-5a82-bed1-aa23ad89bec6")
+			(uuid "679275d2-4489-523f-b00e-232f119e532a")
 		)
 		(instances
 			(project
@@ -7695,10 +9241,10 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4606501d-6631-5962-965a-101132a49570")
+		(uuid "0e93bcb9-2cca-5dc8-aace-7f206996bdc7")
 		(property
 			"Reference"
-			"#PWR24"
+			"#PWR33"
 			(at 200.66 231.14000000000001 0)
 			(effects
 				(font
@@ -7752,14 +9298,14 @@
 		)
 		(pin
 			"1"
-			(uuid "17a73389-ce10-5e2b-adab-15cb5a134ea5")
+			(uuid "24b289a4-7b3b-5e2e-aada-8b6c04617cb8")
 		)
 		(instances
 			(project
 				"LEDclock_Board_ESP32-S3"
 				(path
 					"/7710f295-05b7-4e7d-ac59-529675901cd7"
-					(reference "#PWR24")
+					(reference "#PWR33")
 					(unit 1)
 				)
 			)
@@ -7773,7 +9319,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "f396d949-fb72-5f37-9ab0-2ed9424c7f12")
+		(uuid "6998735d-86e6-5674-b032-9299ab226eeb")
 		(property
 			"Reference"
 			"#FLG03"
@@ -7830,7 +9376,7 @@
 		)
 		(pin
 			"1"
-			(uuid "f773fb80-8b95-5282-8ab0-d5424cfe08c7")
+			(uuid "de92c919-6079-5892-9681-3dd872c46597")
 		)
 		(instances
 			(project
@@ -7851,10 +9397,10 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "6732975d-4161-54d3-a791-047d7acad994")
+		(uuid "97bca89f-8629-5f89-b3b7-64b947a0bee1")
 		(property
 			"Reference"
-			"#PWR25"
+			"#PWR34"
 			(at 213.36 231.14000000000001 0)
 			(effects
 				(font
@@ -7908,14 +9454,14 @@
 		)
 		(pin
 			"1"
-			(uuid "cc366979-54ed-53f8-8d3f-e9293b74f2b8")
+			(uuid "12c40b14-bd74-5ffc-ba75-8b767a62b523")
 		)
 		(instances
 			(project
 				"LEDclock_Board_ESP32-S3"
 				(path
 					"/7710f295-05b7-4e7d-ac59-529675901cd7"
-					(reference "#PWR25")
+					(reference "#PWR34")
 					(unit 1)
 				)
 			)
@@ -7929,7 +9475,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "a0045bf7-0da3-5954-9e0c-56ffaf432b04")
+		(uuid "2b896601-e549-5239-968a-950c3756a979")
 		(property
 			"Reference"
 			"#FLG04"
@@ -7986,7 +9532,7 @@
 		)
 		(pin
 			"1"
-			(uuid "1d58e762-6ba1-5d36-8de4-a6663f95c545")
+			(uuid "f312c143-2ac0-5b28-aa04-b084cff5b683")
 		)
 		(instances
 			(project
@@ -8008,7 +9554,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "6da76356-9ddd-58e7-964b-1b1fe1585199")
+		(uuid "1ab91fe2-d956-5aa6-bf25-f7ceac3de132")
 	)
 	(label
 		"RTC_VDD"
@@ -8019,7 +9565,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "082bbeca-12b7-5633-ac10-dd1ddb5de41f")
+		(uuid "ff968889-590f-5b02-afd2-14ecb9f1bb02")
 	)
 	(text
 		"Variante B: ESP32-S3-DevKitC-1 (ESP32-S3-WROOM-1 N16R8, 44 Pin)"
@@ -8032,7 +9578,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bee354d6-8f8a-5db0-b3d4-20be2aa5f445")
+		(uuid "bec4de60-a2d0-589d-98bc-2aeafdb6c164")
 	)
 	(text
 		"Firmware: src/board_esp32-s3-wroom-1.json"
@@ -8044,7 +9590,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "298d8279-d45b-593c-b0fe-1a74cb6d31df")
+		(uuid "589dad3f-9532-5e15-87f0-bae37386f838")
 	)
 	(text
 		"GPIO35-37: Octal-PSRAM, nicht beschalten. GPIO19/20: native USB."
@@ -8056,7 +9602,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bbe74038-b1ea-5359-a728-7cb667bf251d")
+		(uuid "6e072c7b-b070-5a8c-be01-bb1dc9b1faa5")
 	)
 	(text
 		"I2C-Pull-ups"
@@ -8068,7 +9614,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ef5b465f-3a58-5912-b3d1-014c63801d24")
+		(uuid "f197ca6e-81ac-5aae-b9f6-f0915edf1fc2")
 	)
 	(text
 		"Alle Boards und Module sind gesteckt (Buchsenleisten auf Lochraster)."
@@ -8080,7 +9626,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f350607c-4845-543a-ab27-a728b43b1cfa")
+		(uuid "3460e728-eaac-52a1-a958-50482beeaf27")
 	)
 	(text
 		"RTC mit Batteriepufferung"
@@ -8093,7 +9639,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e54c32f1-dedc-502f-888d-de0c59458433")
+		(uuid "075ae545-240e-5fe1-90fa-74420e710cc0")
 	)
 	(text
 		"Steckmodule (Buchsenleisten)"
@@ -8106,7 +9652,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f496f685-2712-5417-ad2d-157bac567651")
+		(uuid "3afb16d8-b8e0-50f5-85e5-c4d64815a4ef")
 	)
 	(text
 		"Versorgung MAX7219"
@@ -8119,7 +9665,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "883a4b60-8d43-5043-877a-c4760d3dacdf")
+		(uuid "ab9773dc-0125-57b8-898e-bf82a8bc5ccc")
 	)
 	(text
 		"Direkt an +5V (kein Abschalten, GPIO21 bleibt frei)."
@@ -8131,7 +9677,32 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7bf57ee8-07ed-57d7-b07f-449dfdbe6aa7")
+		(uuid "29215ec0-a5ff-5a41-88bf-8e380b2b1d47")
+	)
+	(text
+		"Pegelwandler MAX7219"
+		(exclude_from_sim no)
+		(at 241.3 106.68 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d40c9b50-cbaa-5ec1-9520-70d30df997b4")
+	)
+	(text
+		"74HCT125 an 5 V: erkennt 3,3-V-Logik als HIGH (VIH min 2 V), gibt 5-V-Pegel aus."
+		(exclude_from_sim no)
+		(at 241.3 110.744 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "683866f2-a8c9-534a-a09b-ce5cd27bd27c")
 	)
 	(text
 		"Power-Flags (ERC)"
@@ -8144,7 +9715,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6f51f5dc-65f8-5bf0-a1c9-d51fcfb8784e")
+		(uuid "c6b58288-5732-5eb9-8f27-b58fa828c4f2")
 	)
 	(sheet_instances
 		(path

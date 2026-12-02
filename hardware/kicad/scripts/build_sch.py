@@ -201,12 +201,15 @@ power("BT1", "2", "GND")
 
 # ---------------------------------------------------------------- Plug-in modules
 MAX_SUPPLY = "MAX_VCC" if A else "+5V"
+# board B drives the 5 V MAX7219 through the level shifter U4; board A wires the 3.3 V signals directly
+J4_DATA = ({"3": "MOSI_5V", "4": "CS_5V", "5": "SCLK_5V"} if B
+           else {"3": "MOSI", "4": "CS", "5": "SCLK"})
 text("Steckmodule (Buchsenleisten)", 335.28, 33.02, 2.0, True)
 for ref, value, y, mapping in (
     ("J1", "DCF77", 48.26, {"1": "+5V", "2": "DCF77_SIG", "3": "GND"}),
     ("J2", "SHT31", 86.36, {"1": "+3V3", "2": "GND", "3": "SCL", "4": "SDA"}),
     ("J3", "TEMT6000", 124.46, {"1": "+3V3", "2": "GND", "3": "TEMT6000_ADC"}),
-    ("J4", "MAX7219", 175.26, {"1": MAX_SUPPLY, "2": "GND", "3": "MOSI", "4": "CS", "5": "SCLK"}),
+    ("J4", "MAX7219", 175.26, {"1": MAX_SUPPLY, "2": "GND", **J4_DATA}),
 ):
     n = len(mapping)
     place(f"Connector:Conn_01x{n:02d}_Socket", ref, value, 358.14, y, footprint=fp_socket(n))
@@ -233,6 +236,19 @@ if A:
 else:
     power("C1", "1", "+5V")
 power("C1", "2", "GND")
+
+# ---------------------------------------------------------------- Level shifter MAX7219 (board B)
+if B:
+    text("Pegelwandler MAX7219" + (" (nur Variante B)" if A else ""), 241.3, 106.68, 2.0, True)
+    text("74HCT125 an 5 V: erkennt 3,3-V-Logik als HIGH (VIH min 2 V), gibt 5-V-Pegel aus.", 241.3, 110.744)
+    if A:
+        text("Variante A: J4 Pin 3-5 direkt an MOSI/CS/SCLK, U4/C2 entfallen.", 241.3, 114.808)
+    place("LEDclock:74HCT125", "U4", "74HCT125", 264.16, 134.62, footprint="Package_DIP:DIP-14_W7.62mm")
+    connect("U4", {"2": "CS", "3": "CS_5V", "5": "MOSI", "6": "MOSI_5V", "9": "SCLK", "8": "SCLK_5V",
+                   "1": "GND", "4": "GND", "10": "GND", "12": "GND", "13": "GND", "7": "GND", "14": "+5V"})
+    place("Device:C", "C2", "100nF", 299.72, 134.62, footprint="LEDclock:C_P5.08mm")
+    power("C2", "1", "+5V")
+    power("C2", "2", "GND")
 
 # ---------------------------------------------------------------- Power flags
 text("Power-Flags (ERC)", 182.88, 220.98, 1.5, True)

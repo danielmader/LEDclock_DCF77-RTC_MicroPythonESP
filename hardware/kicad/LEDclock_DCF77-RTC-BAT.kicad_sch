@@ -4635,6 +4635,405 @@
 			(embedded_fonts no)
 		)
 		(symbol
+			"LEDclock:74HCT125"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property
+				"Reference"
+				"U"
+				(at 0 16.51 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"74HCT125"
+				(at 0 -13.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				"Package_DIP:DIP-14_W7.62mm"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				"https://www.ti.com/lit/ds/symlink/sn74hct125.pdf"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Quad bus buffer with 3-state outputs, TTL-level inputs (3.3 V logic to 5 V)"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"buffer level shifter HCT"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"74HCT125_0_1"
+				(rectangle
+					(start -7.62 15.24)
+					(end 7.62 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol
+				"74HCT125_1_1"
+				(pin
+					input
+					line
+					(at -10.16 12.7 0)
+					(length 2.54)
+					(name
+						"1A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 10.16 0)
+					(length 2.54)
+					(name
+						"2A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 7.62 0)
+					(length 2.54)
+					(name
+						"3A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name
+						"4A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 0.0 0)
+					(length 2.54)
+					(name
+						"~{1OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name
+						"~{2OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name
+						"~{3OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					input
+					line
+					(at -10.16 -7.62 0)
+					(length 2.54)
+					(name
+						"~{4OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					power_in
+					line
+					(at -10.16 -10.16 0)
+					(length 2.54)
+					(name
+						"GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name
+						"1Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 10.16 180)
+					(length 2.54)
+					(name
+						"2Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name
+						"3Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					tri_state
+					line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name
+						"4Y"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin
+					power_in
+					line
+					(at 10.16 -10.16 180)
+					(length 2.54)
+					(name
+						"VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
 			"power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -9516,7 +9915,7 @@
 		(uuid "2415f149-7115-5dcc-8d55-1384aaae8f3e")
 	)
 	(label
-		"MOSI"
+		"MOSI_5V"
 		(at 340.36 175.26 180.0)
 		(effects
 			(font
@@ -9538,7 +9937,7 @@
 		(uuid "964a4ea0-bec9-54af-8684-4bb217a7a516")
 	)
 	(label
-		"CS"
+		"CS_5V"
 		(at 340.36 177.8 180.0)
 		(effects
 			(font
@@ -9560,7 +9959,7 @@
 		(uuid "12dc98ed-fb8e-5e51-827d-2b3563c68bad")
 	)
 	(label
-		"SCLK"
+		"SCLK_5V"
 		(at 340.36 180.34 180.0)
 		(effects
 			(font
@@ -10073,6 +10472,1153 @@
 		)
 	)
 	(symbol
+		(lib_id "LEDclock:74HCT125")
+		(at 264.16 134.62 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ecf37b30-861f-5fb7-92fb-be9fc69955f2")
+		(property
+			"Reference"
+			"U4"
+			(at 264.16 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"74HCT125"
+			(at 264.16 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"Package_DIP:DIP-14_W7.62mm"
+			(at 264.16 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 264.16 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 264.16 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"2"
+			(uuid "d3fc869e-48d8-58e7-a36c-8d4493d79c16")
+		)
+		(pin
+			"5"
+			(uuid "bcdd6236-7493-5e65-a138-5c199631a973")
+		)
+		(pin
+			"9"
+			(uuid "5b7f7004-e4c4-556e-b339-6555f7a5b9d1")
+		)
+		(pin
+			"12"
+			(uuid "cfb269bd-9263-5b7a-b1c9-2ccc5924ed3b")
+		)
+		(pin
+			"1"
+			(uuid "daa346e2-b617-5319-8d7c-e0b727140b86")
+		)
+		(pin
+			"4"
+			(uuid "2783c65a-a122-57ba-9bcd-5c47529b68af")
+		)
+		(pin
+			"10"
+			(uuid "af7e37e2-2e84-563e-b6ee-3c2294184023")
+		)
+		(pin
+			"13"
+			(uuid "42d96430-2796-57f2-a74c-cc2a926c69e0")
+		)
+		(pin
+			"7"
+			(uuid "92e80aea-34cf-5c3a-bea7-194fb47daeaf")
+		)
+		(pin
+			"3"
+			(uuid "da01b1f3-6e6b-5271-8ee1-3065a4d07177")
+		)
+		(pin
+			"6"
+			(uuid "cd1fc4d5-6bad-5881-bf40-9b9502a8bb56")
+		)
+		(pin
+			"8"
+			(uuid "6c09fa40-5028-5a56-a9ba-2c40121f2469")
+		)
+		(pin
+			"11"
+			(uuid "90d40cd5-5eb7-5eb0-9370-415f87428bf6")
+		)
+		(pin
+			"14"
+			(uuid "a48a313c-7874-5128-baf2-4ccaae79498d")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 121.92)
+			(xy 248.92 121.92)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "605496fb-2756-5418-99cd-a9279b078fde")
+	)
+	(label
+		"CS"
+		(at 248.92 121.92 180.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7407acd4-54c1-5f55-a17d-68a6b05d9142")
+	)
+	(wire
+		(pts
+			(xy 254.0 124.46)
+			(xy 248.92 124.46)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "23f6357b-872f-539f-a4e9-447f18a2cdb8")
+	)
+	(label
+		"MOSI"
+		(at 248.92 124.46 180.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "71374527-8712-5414-9f6d-2e11f5e3c3a7")
+	)
+	(wire
+		(pts
+			(xy 254.0 127.0)
+			(xy 248.92 127.0)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "0a9da476-0a7c-5b5b-bdd8-ef40f166ab66")
+	)
+	(label
+		"SCLK"
+		(at 248.92 127.0 180.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aad09009-b1ba-5df1-9993-6d106fea04e3")
+	)
+	(wire
+		(pts
+			(xy 254.0 129.54)
+			(xy 251.46 129.54)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "53b07cb2-cd5d-58fe-a39d-9efe9fc978d7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 129.54 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "1cbc0d48-d2c5-5a79-8d78-a1369809b907")
+		(property
+			"Reference"
+			"#PWR29"
+			(at 251.46 126.99999999999999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "eaf22203-0040-54ea-982a-d99fafa96096")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 134.62)
+			(xy 251.46 134.62)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "769d688e-ac5c-5da6-9080-a0f6226d2b45")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 134.62 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "10123e34-81ea-5207-82ec-2158dbbb1885")
+		(property
+			"Reference"
+			"#PWR30"
+			(at 251.46 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "468db866-c2b2-5513-9b3d-052b31aa2c69")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 137.16)
+			(xy 251.46 137.16)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "adecb46c-275d-548d-80a0-52ba52b7c821")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 137.16 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "30f78092-0f9d-5c17-97b5-72d431592899")
+		(property
+			"Reference"
+			"#PWR31"
+			(at 251.46 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 137.16 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "2dc5d631-9af9-5a7b-8af2-4186277b3da4")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 139.7)
+			(xy 251.46 139.7)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "c21393a0-2d83-571f-bc6d-9b54442bfad4")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 139.7 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "7542fb17-72a1-5542-8019-712ab9ab1f89")
+		(property
+			"Reference"
+			"#PWR32"
+			(at 251.46 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 139.7 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "6915a67d-41f2-5d8a-9c4f-d2a4aedd6ca7")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 142.24)
+			(xy 251.46 142.24)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "2da467fd-3d1f-560d-a34a-c8a688b45748")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 142.24 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "6b86274a-fa46-5564-a24b-426013dd7955")
+		(property
+			"Reference"
+			"#PWR33"
+			(at 251.46 139.70000000000002 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 142.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "4085df83-18bd-5ba8-bf8f-242c1de649db")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254.0 144.78)
+			(xy 251.46 144.78)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "54d25af2-916b-5ece-9017-8c3b163b0f2c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 144.78 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "7e864f6b-b52b-5b79-ab20-1f6a7e997d63")
+		(property
+			"Reference"
+			"#PWR34"
+			(at 251.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 246.21 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 251.46 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "86c7b09f-e809-5730-a82b-80502a5e6f9e")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 274.32 121.92)
+			(xy 279.4 121.92)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "97d8ac4b-c5b0-5102-97ec-109668cf3a20")
+	)
+	(label
+		"CS_5V"
+		(at 279.4 121.92 0.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e7c967d-17da-5eae-8ffd-d8855eb6e3c1")
+	)
+	(wire
+		(pts
+			(xy 274.32 124.46)
+			(xy 279.4 124.46)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "94ca663b-7ed7-5527-ad6e-90875c21a141")
+	)
+	(label
+		"MOSI_5V"
+		(at 279.4 124.46 0.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "19cba2d6-cf09-55e6-9d8c-d09bbdf72300")
+	)
+	(wire
+		(pts
+			(xy 274.32 127.0)
+			(xy 279.4 127.0)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "59c951e2-fef6-5717-a17b-ef934fb240ca")
+	)
+	(label
+		"SCLK_5V"
+		(at 279.4 127.0 0.0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "86892a10-79db-582e-bbee-ace8b436612f")
+	)
+	(no_connect
+		(at 274.32 129.54)
+		(uuid "2ea6b9d0-e5ac-53c6-aad2-deadb2122bc6")
+	)
+	(wire
+		(pts
+			(xy 274.32 144.78)
+			(xy 276.86 144.78)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "fd95f0fd-bc31-5cd3-98cd-7ac0eafeff6b")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 276.86 144.78 270.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "ad9b6c2d-8153-5a83-8ea2-7deb4afef789")
+		(property
+			"Reference"
+			"#PWR35"
+			(at 276.86 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"+5V"
+			(at 282.11 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 276.86 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 276.86 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 276.86 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "c3b8d559-9c6b-5798-af07-b7f521550594")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 299.72 134.62 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1db6daf7-b0a6-5be1-a2b1-754b8c2a76a9")
+		(property
+			"Reference"
+			"C2"
+			(at 300.355 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"100nF"
+			(at 300.355 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			"LEDclock:C_P5.08mm"
+			(at 299.72 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 299.72 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 299.72 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "06a7d676-d05f-5d20-ab70-9ddde90275d5")
+		)
+		(pin
+			"2"
+			(uuid "180cd45a-d3c7-5ff4-baf5-76f38733d0dc")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 130.81)
+			(xy 299.72 128.27)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "d453bd06-a188-59fc-a0e7-7596728f41f4")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 299.72 128.27 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "41548846-d3b5-5887-a8cb-e5d89554ba87")
+		(property
+			"Reference"
+			"#PWR36"
+			(at 299.72 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"+5V"
+			(at 299.72 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 299.72 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 299.72 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 299.72 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "c33bb515-18f1-5059-9b18-78dd433e42a1")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 138.43)
+			(xy 299.72 140.97)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "fc602239-b82a-5971-83da-8781e57a17f2")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 140.97 0.0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "af13496c-5cf2-5ff7-bb8f-518a2d9eb063")
+		(property
+			"Reference"
+			"#PWR37"
+			(at 299.72 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"GND"
+			(at 299.72 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 299.72 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 299.72 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property
+			"Description"
+			""
+			(at 299.72 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "365525b6-d3eb-52e2-b0c1-eb0cdd3d9130")
+		)
+		(instances
+			(project
+				"LEDclock_DCF77-RTC-BAT"
+				(path
+					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
+					(reference "#PWR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 187.96 233.68 0.0)
 		(unit 1)
@@ -10080,7 +11626,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ecf37b30-861f-5fb7-92fb-be9fc69955f2")
+		(uuid "5b6df108-4d1a-5a53-8223-61530d9302cc")
 		(property
 			"Reference"
 			"#FLG01"
@@ -10137,7 +11683,7 @@
 		)
 		(pin
 			"1"
-			(uuid "d3fc869e-48d8-58e7-a36c-8d4493d79c16")
+			(uuid "47515c2a-ca00-5319-9735-d4d5f806396c")
 		)
 		(instances
 			(project
@@ -10158,10 +11704,10 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "bcdd6236-7493-5e65-a138-5c199631a973")
+		(uuid "491f3495-125b-5ae1-83ec-cf90a662fc17")
 		(property
 			"Reference"
-			"#PWR29"
+			"#PWR38"
 			(at 187.96 231.14000000000001 0)
 			(effects
 				(font
@@ -10215,14 +11761,14 @@
 		)
 		(pin
 			"1"
-			(uuid "5b7f7004-e4c4-556e-b339-6555f7a5b9d1")
+			(uuid "8beb10ad-ff01-5a94-bdee-d8dcf00778cd")
 		)
 		(instances
 			(project
 				"LEDclock_DCF77-RTC-BAT"
 				(path
 					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
-					(reference "#PWR29")
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -10236,7 +11782,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "cfb269bd-9263-5b7a-b1c9-2ccc5924ed3b")
+		(uuid "98eb3a2f-b870-5acf-91c8-4072c2fa1706")
 		(property
 			"Reference"
 			"#FLG02"
@@ -10293,7 +11839,7 @@
 		)
 		(pin
 			"1"
-			(uuid "daa346e2-b617-5319-8d7c-e0b727140b86")
+			(uuid "a9138304-908a-540a-88d1-738e24bb7aa9")
 		)
 		(instances
 			(project
@@ -10314,10 +11860,10 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2783c65a-a122-57ba-9bcd-5c47529b68af")
+		(uuid "24b61f35-f66d-581b-953a-0f83b0135bf5")
 		(property
 			"Reference"
-			"#PWR30"
+			"#PWR39"
 			(at 200.66 231.14000000000001 0)
 			(effects
 				(font
@@ -10371,14 +11917,14 @@
 		)
 		(pin
 			"1"
-			(uuid "af7e37e2-2e84-563e-b6ee-3c2294184023")
+			(uuid "5f21234b-f39c-5667-9c4a-120065046740")
 		)
 		(instances
 			(project
 				"LEDclock_DCF77-RTC-BAT"
 				(path
 					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
-					(reference "#PWR30")
+					(reference "#PWR39")
 					(unit 1)
 				)
 			)
@@ -10392,7 +11938,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "42d96430-2796-57f2-a74c-cc2a926c69e0")
+		(uuid "82044514-3c9f-56c6-8cc6-88769992ce45")
 		(property
 			"Reference"
 			"#FLG03"
@@ -10449,7 +11995,7 @@
 		)
 		(pin
 			"1"
-			(uuid "92e80aea-34cf-5c3a-bea7-194fb47daeaf")
+			(uuid "d658ad64-86c3-556d-8507-46299eeb45ff")
 		)
 		(instances
 			(project
@@ -10470,10 +12016,10 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "da01b1f3-6e6b-5271-8ee1-3065a4d07177")
+		(uuid "8621a945-aab0-5f0b-b253-8879a5a67adb")
 		(property
 			"Reference"
-			"#PWR31"
+			"#PWR40"
 			(at 213.36 231.14000000000001 0)
 			(effects
 				(font
@@ -10527,14 +12073,14 @@
 		)
 		(pin
 			"1"
-			(uuid "cd1fc4d5-6bad-5881-bf40-9b9502a8bb56")
+			(uuid "0f6e7482-be37-569d-a259-7a2fb1146aa4")
 		)
 		(instances
 			(project
 				"LEDclock_DCF77-RTC-BAT"
 				(path
 					"/b5f3a736-02e7-42b9-a9d5-ff20df8d76c7"
-					(reference "#PWR31")
+					(reference "#PWR40")
 					(unit 1)
 				)
 			)
@@ -10548,7 +12094,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "6c09fa40-5028-5a56-a9ba-2c40121f2469")
+		(uuid "8cff6b4f-bb2e-5c7e-b816-bd70a90bc157")
 		(property
 			"Reference"
 			"#FLG04"
@@ -10605,7 +12151,7 @@
 		)
 		(pin
 			"1"
-			(uuid "90d40cd5-5eb7-5eb0-9370-415f87428bf6")
+			(uuid "5e69effe-6166-5229-b245-0faff8481c59")
 		)
 		(instances
 			(project
@@ -10627,7 +12173,7 @@
 			(width 0)
 			(type solid)
 		)
-		(uuid "a48a313c-7874-5128-baf2-4ccaae79498d")
+		(uuid "0b4cd226-043a-5883-9c34-d736fe5c6476")
 	)
 	(label
 		"RTC_VDD"
@@ -10638,7 +12184,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "605496fb-2756-5418-99cd-a9279b078fde")
+		(uuid "09594b6b-58f4-5aef-814f-728b84e4738b")
 	)
 	(text
 		"Variante A: NodeMCU-32S (ESP-WROOM-32, 38 Pin)"
@@ -10651,7 +12197,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7407acd4-54c1-5f55-a17d-68a6b05d9142")
+		(uuid "464a8439-86f3-5d53-972c-8dfdb9fd7b83")
 	)
 	(text
 		"Firmware: src/board_esp-wroom-32.json"
@@ -10663,7 +12209,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "23f6357b-872f-539f-a4e9-447f18a2cdb8")
+		(uuid "fe2ce7d9-edd1-53f1-b60f-a530fa669d04")
 	)
 	(text
 		"GPIO0 (MAX7219_OFF) ist Strapping-Pin: beim Booten nicht auf LOW ziehen."
@@ -10675,7 +12221,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "71374527-8712-5414-9f6d-2e11f5e3c3a7")
+		(uuid "f8eefed4-0107-53ba-9e01-0a8854b8d3b2")
 	)
 	(text
 		"I2C-Pull-ups Variante A"
@@ -10687,7 +12233,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0a9da476-0a7c-5b5b-bdd8-ef40f166ab66")
+		(uuid "c8e2c096-2f44-56e5-8ff0-8eef01139750")
 	)
 	(text
 		"Variante B: ESP32-S3-DevKitC-1 (ESP32-S3-WROOM-1 N16R8, 44 Pin)"
@@ -10700,7 +12246,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "aad09009-b1ba-5df1-9993-6d106fea04e3")
+		(uuid "56b5d9fc-bb44-5869-8a76-03dbd4e95585")
 	)
 	(text
 		"Firmware: src/board_esp32-s3-wroom-1.json"
@@ -10712,7 +12258,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "53b07cb2-cd5d-58fe-a39d-9efe9fc978d7")
+		(uuid "97b322c3-c606-5d7e-bda1-261e252c5067")
 	)
 	(text
 		"GPIO35-37: Octal-PSRAM, nicht beschalten. GPIO19/20: native USB."
@@ -10724,7 +12270,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1cbc0d48-d2c5-5a79-8d78-a1369809b907")
+		(uuid "803c98e1-cce5-5af7-8724-836d979a6b95")
 	)
 	(text
 		"I2C-Pull-ups Variante B"
@@ -10736,7 +12282,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "eaf22203-0040-54ea-982a-d99fafa96096")
+		(uuid "38c47391-431d-544a-a1b4-46afd2cdbc38")
 	)
 	(text
 		"Nur eine Variante bestuecken: U1 und U2 teilen sich alle Netze."
@@ -10749,7 +12295,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "769d688e-ac5c-5da6-9080-a0f6226d2b45")
+		(uuid "b3c10b97-0e34-55e1-8479-9fa357be2ae1")
 	)
 	(text
 		"Platinen: Board_ESP-WROOM-32/ und Board_ESP32-S3/ (je eigenes KiCad-Projekt)."
@@ -10761,7 +12307,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "10123e34-81ea-5207-82ec-2158dbbb1885")
+		(uuid "15427582-d7fd-5b6b-9ae1-eb4664354049")
 	)
 	(text
 		"Alle Boards und Module sind gesteckt (Buchsenleisten auf Lochraster)."
@@ -10773,7 +12319,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "468db866-c2b2-5513-9b3d-052b31aa2c69")
+		(uuid "ae3d3f87-8dc0-52dc-a23e-e80a67cbb157")
 	)
 	(text
 		"RTC mit Batteriepufferung"
@@ -10786,7 +12332,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "adecb46c-275d-548d-80a0-52ba52b7c821")
+		(uuid "914a24d0-f38b-5c41-abf1-7d9894cbdb03")
 	)
 	(text
 		"Steckmodule (Buchsenleisten)"
@@ -10799,7 +12345,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "30f78092-0f9d-5c17-97b5-72d431592899")
+		(uuid "8c871231-55e3-5ac6-bd5f-122da8961c80")
 	)
 	(text
 		"Schaltbare Versorgung MAX7219 (nur Variante A)"
@@ -10812,7 +12358,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2dc5d631-9af9-5a7b-8af2-4186277b3da4")
+		(uuid "6c475194-ff4b-5b3c-86bc-8838f6423515")
 	)
 	(text
 		"MAX7219_OFF steuert ueber R3 den ADJ-Pin von U3."
@@ -10824,7 +12370,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c21393a0-2d83-571f-bc6d-9b54442bfad4")
+		(uuid "70595221-7c8f-58f4-8492-64d012663880")
 	)
 	(text
 		"Variante B: J4 Pin 1 und C1 direkt an +5V, U3/R3 entfallen."
@@ -10836,7 +12382,44 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7542fb17-72a1-5542-8019-712ab9ab1f89")
+		(uuid "ceb0c7f0-c606-542f-9b20-048c924a2d11")
+	)
+	(text
+		"Pegelwandler MAX7219 (nur Variante B)"
+		(exclude_from_sim no)
+		(at 241.3 106.68 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7701a686-c399-51b4-8102-7e6266a2db20")
+	)
+	(text
+		"74HCT125 an 5 V: erkennt 3,3-V-Logik als HIGH (VIH min 2 V), gibt 5-V-Pegel aus."
+		(exclude_from_sim no)
+		(at 241.3 110.744 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "84d91368-06df-5c61-8b86-4cc7cce9b924")
+	)
+	(text
+		"Variante A: J4 Pin 3-5 direkt an MOSI/CS/SCLK, U4/C2 entfallen."
+		(exclude_from_sim no)
+		(at 241.3 114.808 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cdce02f2-493f-5126-8283-d19cfe659067")
 	)
 	(text
 		"Power-Flags (ERC)"
@@ -10849,7 +12432,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6915a67d-41f2-5d8a-9c4f-d2a4aedd6ca7")
+		(uuid "2c336de5-9736-59c1-9d31-c6c51088ed46")
 	)
 	(sheet_instances
 		(path

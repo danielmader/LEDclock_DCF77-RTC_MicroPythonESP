@@ -41,6 +41,10 @@ Wichtige Hinweise zum ESP32-S3 (Details in `doc/pinout.md`):
 * **GPIO0** ist Strapping-Pin (Bootloader) — nicht als Power-Control verwenden.
 * **N16R8 (8 MB Octal-PSRAM):** GPIO33–37 sind intern belegt; die herausgeführten
   GPIO35–37 dürfen **nicht** beschaltet werden.
+* **MAX7219 an 5 V:** MOSI, CS und SCLK laufen über einen Pegelwandler 74HCT125 (U4, mit
+  100 nF an C2) und kommen mit 5-V-Pegel am MAX7219 an. Der 74HCT125 erkennt ab 2 V ein HIGH
+  (TI-Datenblatt SCLS069G). Die Pins in der Firmware bleiben gleich. Variante A (ESP-WROOM-32)
+  hat keinen Pegelwandler.
 
 
 Batterie-Backup für RV-8263 RTC
