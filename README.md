@@ -151,50 +151,113 @@ Die Skripte liegen in `src/`:
 * `lib/max7219.py` — MAX7219-Basistreiber (mcauser), auf dem Gerät nach `/lib`
 * `playground/` — Diagnose-Skripte (DCF77-Analyzer, I2C-Diagnose)
 
-Deployment z.B. mit `mpremote`: alle `.py` aus `src/` sowie **beide**
-`board_*.json` ins Wurzelverzeichnis des Geräts kopieren, `src/lib/max7219.py`
-nach `/lib/max7219.py`.
 
+Installation (Host)
+-------------------
 
-Entwicklung: Linting & Typechecking
------------------------------------
+Das Repository ist ein [uv](https://docs.astral.sh/uv/)-Projekt. Auf dem Host
+wird nur `uv` gebraucht; Python 3.11 holt uv bei Bedarf selbst
+(`.python-version`).
 
-### Einrichtung der venv
+    uv sync                       ## legt .venv aus pyproject.toml + uv.lock an
+    ./scripts/update-typeshed.sh  ## baut .typeshed/ für ty aus den Stubs
 
-Die Konfigurationen (`pyrightconfig.json`, `scripts/update-typeshed.sh`) erwarten
-die venv unter `.venv` mit **Python 3.11**. Einrichtung wahlweise mit pip oder uv:
-
-    ## Variante A: pip/venv
-    python3.11 -m venv .venv
-    .venv/bin/pip install -r requirements.txt
-
-    ## Variante B: uv
-    uv venv --python 3.11 .venv
-    uv pip install -r requirements.txt
-
-    ## Danach in beiden Fällen: kombiniertes Typeshed für ty erzeugen
-    ./scripts/update-typeshed.sh
-
-`requirements.txt` enthält alles Nötige:
+`uv sync` installiert die gesperrten Versionen der Entwicklungswerkzeuge:
 
 * `micropython-esp32-stubs` — Typ-Stubs für `machine`, `network`, `time.ticks_ms()`
   usw. (zieht `micropython-stdlib-stubs` automatisch mit)
 * `basedpyright` — Typechecker, gleiche Engine wie Pylance
 * `ty` — Typechecker von Astral (Hersteller von ruff/uv)
 * `ruff` — Linter (Import-Sortierung, Code-Stil, Komplexität)
+* `mpremote` — kopiert Dateien aufs Board, führt Code aus, öffnet die REPL
+* `esptool` — schreibt die MicroPython-Firmware auf den ESP32
+
+Jedes Werkzeug läuft mit `uv run <werkzeug>`; eine venv muss nicht aktiviert
+werden. Werkzeuge aktualisieren: `uv sync --upgrade`, danach
+`./scripts/update-typeshed.sh` erneut ausführen.
+
+
+MicroPython auf den ESP32 flashen (einmalig)
+--------------------------------------------
+
+Firmware-`.bin` herunterladen, Flash löschen, Firmware schreiben. Der Offset
+hängt vom Chip ab:
+
+| Board | Firmware | Offset |
+|-------|----------|--------|
+| ESP-WROOM-32 | [ESP32_GENERIC](https://micropython.org/download/ESP32_GENERIC/) | `0x1000` |
+| ESP32-S3-WROOM-1 | [ESP32_GENERIC_S3](https://micropython.org/download/ESP32_GENERIC_S3/) | `0` |
+
+    uv run mpremote devs          ## zeigt den seriellen Port, z.B. /dev/ttyUSB0 oder /dev/ttyACM0
+    uv run esptool --port /dev/ttyUSB0 erase-flash
+    uv run esptool --port /dev/ttyUSB0 --baud 460800 write-flash 0x1000 ESP32_GENERIC-<datum>-<version>.bin
+
+
+Code aufs Board schreiben
+-------------------------
+
+Alle `.py` aus `src/` sowie **beide** `board_*.json` kommen ins
+Wurzelverzeichnis des Geräts, `src/lib/max7219.py` nach `/lib/max7219.py`.
+`main.py` startet nach jedem Reset.
+
+    uv run mpremote connect /dev/ttyUSB0 cp src/*.py src/board_*.json : + cp -r src/lib/ : + reset
+
+Ohne `connect` nimmt mpremote den ersten seriellen Port, den es findet.
+Abkürzungen: `u0` steht für `connect /dev/ttyUSB0`, `a0` für
+`connect /dev/ttyACM0`.
+
+Weitere nützliche Befehle:
+
+    uv run mpremote ls                        ## Dateien auf dem Board anzeigen
+    uv run mpremote rm :main_clocktask.py     ## Datei löschen
+    uv run mpremote cp :main.py main.py       ## Datei zurück auf den Host kopieren
+
+
+Code ausführen
+--------------
+
+mpremote stoppt ein laufendes Programm mit Ctrl-C, bevor es einen Befehl
+ausführt.
+
+    uv run mpremote reset                            ## Hard-Reset: startet main.py
+    uv run mpremote run src/playground/diag_i2c.py   ## Skript vom Host ausführen, ohne es zu kopieren
+    uv run mpremote repl                             ## interaktive REPL, Ende mit Ctrl-] oder Ctrl-x
+
+`run` schickt nur das Skript; die Module, die es importiert, müssen schon auf
+dem Board liegen. Zum Testen ohne Kopieren `src/` auf dem Board einhängen.
+mpremote hängt es unter `/remote` ein, macht es zum aktuellen Verzeichnis und
+öffnet die REPL. Dort das Programm importieren, mit Ctrl-C stoppen:
+
+    uv run mpremote mount src
+    >>> import main
+
+### Alternative: pyboard.py
+
+[pyboard.py](https://docs.micropython.org/en/latest/reference/pyboard.py.html)
+ist ein einzelnes Skript aus dem MicroPython-Repository, kein PyPI-Paket.
+`tools/pyboard.py` von
+[github.com/micropython/micropython](https://github.com/micropython/micropython/blob/master/tools/pyboard.py)
+herunterladen. Es braucht nur pyserial, das `uv sync` schon installiert:
+
+    uv run python pyboard.py --device /dev/ttyUSB0 -f cp src/dcf77.py :      ## Datei kopieren
+    uv run python pyboard.py --device /dev/ttyUSB0 src/playground/diag_i2c.py   ## Skript vom Host ausführen
+
+
+Entwicklung: Linting & Typechecking
+-----------------------------------
+
+### Checker ausführen
+
+    uv run basedpyright src       ## Konfiguration: pyrightconfig.json
+    uv run ty check               ## Konfiguration: pyproject.toml [tool.ty]
+    uv run ruff check src         ## Linter, Konfiguration: pyproject.toml [tool.ruff]
+
+Alle drei müssen fehlerfrei durchlaufen (Stand der letzten Bereinigung:
+0 Fehler / "All checks passed").
 
 *(Hinweis: Das npm-Paket `pyright` selbst braucht eine Node-Runtime mit
 `libatomic.so.1` — `basedpyright` bringt dagegen alles als Python-Wheel mit
 und liest dieselbe `pyrightconfig.json`.)*
-
-### Checker ausführen
-
-    .venv/bin/basedpyright src    ## Konfiguration: pyrightconfig.json
-    .venv/bin/ty check            ## Konfiguration: pyproject.toml [tool.ty]
-    .venv/bin/ruff check src      ## Linter, Konfiguration: pyproject.toml [tool.ruff]
-
-Alle drei müssen fehlerfrei durchlaufen (Stand der letzten Bereinigung:
-0 Fehler / "All checks passed").
 
 ### Wie die Stub-Auflösung funktioniert (wichtig bei Problemen)
 
@@ -213,7 +276,7 @@ mit `sleep_ms`). Die beiden Checker finden sie unterschiedlich:
   Stubs zusammen (stdlib-Stubs + das dort fehlende `time.pyi`).
   **Nach jedem Update der Stubs erneut ausführen:**
 
-      .venv/bin/pip install -U micropython-esp32-stubs   ## bzw. uv pip install -U ...
+      uv sync --upgrade-package micropython-esp32-stubs
       ./scripts/update-typeshed.sh
 
 ### Bekannte Stolperfallen (ty 0.0.65)
