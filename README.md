@@ -250,6 +250,9 @@ mpremote hängt es unter `/remote` ein, macht es zum aktuellen Verzeichnis und
     uv run mpremote mount src
     >>> import main
 
+`board_test.ipynb` geht diese Schritte auf echten Boards Zelle für Zelle durch
+und prüft die Ausgaben (Benutzung: erste Zelle).
+
 ### Alternative: pyboard.py
 
 [pyboard.py](https://docs.micropython.org/en/latest/reference/pyboard.py.html)
