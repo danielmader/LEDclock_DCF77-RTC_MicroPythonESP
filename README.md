@@ -192,6 +192,13 @@ hängt vom Chip ab:
     uv run esptool --port /dev/ttyUSB0 erase-flash
     uv run esptool --port /dev/ttyUSB0 --baud 460800 write-flash 0x1000 ESP32_GENERIC-<datum>-<version>.bin
 
+Verbindet sich esptool nicht, das Board in den Download-Modus bringen: BOOT
+halten, RESET drücken und loslassen, BOOT loslassen.
+
+Ein ESP8266 wird nicht unterstützt: Die Firmware ESP8266_GENERIC hat keine
+f-Strings (`MICROPY_PY_FSTRINGS (0)` in ihrer `mpconfigboard.h`), der Code
+bricht dort schon beim Import mit einem `SyntaxError` ab.
+
 
 Code aufs Board schreiben
 -------------------------
