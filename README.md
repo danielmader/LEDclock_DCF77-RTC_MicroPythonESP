@@ -166,7 +166,6 @@ wird nur `uv` gebraucht; Python 3.11 holt uv bei Bedarf selbst
 
 * `micropython-esp32-stubs` — Typ-Stubs für `machine`, `network`, `time.ticks_ms()`
   usw. (zieht `micropython-stdlib-stubs` automatisch mit)
-* `basedpyright` — Typechecker, gleiche Engine wie Pylance
 * `ty` — Typechecker von Astral (Hersteller von ruff/uv)
 * `ruff` — Linter (Import-Sortierung, Code-Stil, Komplexität)
 * `mpremote` — kopiert Dateien aufs Board, führt Code aus, öffnet die REPL
@@ -270,34 +269,22 @@ Entwicklung: Linting & Typechecking
 
 ### Checker ausführen
 
-    uv run basedpyright src       ## Konfiguration: pyrightconfig.json
     uv run ty check               ## Konfiguration: pyproject.toml [tool.ty]
     uv run ruff check src         ## Linter, Konfiguration: pyproject.toml [tool.ruff]
 
-Alle drei müssen fehlerfrei durchlaufen (Stand der letzten Bereinigung:
-0 Fehler / "All checks passed").
-
-*(Hinweis: Das npm-Paket `pyright` selbst braucht eine Node-Runtime mit
-`libatomic.so.1` — `basedpyright` bringt dagegen alles als Python-Wheel mit
-und liest dieselbe `pyrightconfig.json`.)*
+Beide müssen fehlerfrei durchlaufen. ty und ruff sind die einzigen Checker
+(Mad, 2026-12-08).
 
 ### Wie die Stub-Auflösung funktioniert (wichtig bei Problemen)
 
 Die MicroPython-Stubs liegen nach der Installation **flach** in den
 site-packages (`time.pyi`, `machine.pyi`, ...), zusätzlich liefert
 `micropython-stdlib-stubs` ein partielles `stdlib/`-Verzeichnis (u.a. `asyncio`
-mit `sleep_ms`). Die beiden Checker finden sie unterschiedlich:
-
-* **basedpyright/Pylance:** `typeshedPath` in `pyrightconfig.json` zeigt auf
-  `.venv/lib/python3.11/site-packages` (dessen `stdlib/`); die flachen Stubs
-  kommen aus der venv. Bei einem Wechsel der Python-Version muss der Pfad
-  angepasst werden! `stubPath` nicht auf site-packages setzen: dann verdecken
-  echte Module dort, z. B. `typing_extensions.py`, die stdlib-Stubs.
-* **ty:** kennt keinen `stubPath`, sondern nur ein komplettes Ersatz-Typeshed
-  (`[tool.ty.environment].typeshed = ".typeshed"` in `pyproject.toml`).
-  `scripts/update-typeshed.sh` baut dieses Verzeichnis aus den installierten
-  Stubs zusammen (stdlib-Stubs + das dort fehlende `time.pyi`).
-  **Nach jedem Update der Stubs erneut ausführen:**
+mit `sleep_ms`). ty nutzt ein komplettes Ersatz-Typeshed
+(`[tool.ty.environment].typeshed = ".typeshed"` in `pyproject.toml`).
+`scripts/update-typeshed.sh` baut dieses Verzeichnis aus den installierten
+Stubs zusammen (stdlib-Stubs + das dort fehlende `time.pyi`).
+**Nach jedem Update der Stubs erneut ausführen:**
 
       uv sync --upgrade-package micropython-esp32-stubs
       ./scripts/update-typeshed.sh
@@ -308,24 +295,20 @@ mit `sleep_ms`). Die beiden Checker finden sie unterschiedlich:
   Stub-Verzeichnis von ty → Absturz "dependency graph cycle"). Deshalb `.typeshed/`.
 * `src` nicht zusätzlich in `[tool.ty.environment].extra-paths` eintragen —
   es ist bereits First-Party-Root, die Doppelung führt ebenfalls zum Absturz.
-* ty versteht mypy-Fehlercodes nicht: `# type: ignore[operator]` unterdrückt
-  nur Pylance/basedpyright. Für ty muss zusätzlich `# ty: ignore[<regel>]` an
-  die Zeile (Beispiele in `main.py` bei der Driftkompensation).
+* Eine Unterdrückung für ty steht als `# ty: ignore[<regel>]` an der Zeile
+  (Beispiele in `main.py` bei der Driftkompensation).
 * Ticks sind in den Stubs bewusst opak typisiert (`_TicksMs`): direkte
   Arithmetik wie `ticks_ms() % 1000` wird angemeckert — gewollt ist
   `time.ticks_diff()` / `time.ticks_add()`.
 
 ### VSCode
 
-Empfohlene Extensions: **Pylance** (oder basedpyright) und **ty**. Damit die
-Extensions die Checker aus der venv verwenden, stehen in der Workspace-Datei
-(`*.code-workspace` ist gitignored, ggf. neu anlegen):
-
-    "settings": {
-        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
-        "ty.importStrategy": "fromEnvironment",
-        "basedpyright.importStrategy": "fromEnvironment"
-    }
+Empfohlene Extensions: **ty** und **Ruff**.
+`LEDclock_RTC-DCF77_MicroPythonESP.code-workspace` öffnen: Es nutzt ty und
+ruff aus der venv und schaltet Pylance ab (`"python.languageServer": "None"`).
+VS Code liest diese Einstellung nur aus den Benutzer- oder
+Workspace-Einstellungen: Wer mehrere Ordner zusammen öffnet, trägt sie in
+dessen `*.code-workspace` ein.
 
 
 ASCII-Boardplan DIN-Lochraster 32x54 (einseitig, ESP-WROOM-32)

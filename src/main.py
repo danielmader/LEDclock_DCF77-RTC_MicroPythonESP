@@ -328,7 +328,7 @@ async def update_display():
         ## DRIFT-KOMPENSATION
         ## Wir berechnen, wie viele Millisekunden bis zur nächsten vollen Sekunde fehlen.
         ## Das verhindert, dass die Anzeige langsam "wandert".
-        ms_to_next_second = 1000 - (time.ticks_ms() % 1000)  # type: ignore[operator]  # ty: ignore[unsupported-operator]
+        ms_to_next_second = 1000 - (time.ticks_ms() % 1000)  # ty: ignore[unsupported-operator]
         await asyncio.sleep_ms(ms_to_next_second)
 
 

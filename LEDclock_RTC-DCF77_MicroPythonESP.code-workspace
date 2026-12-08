@@ -6,8 +6,13 @@
 	],
 	"settings": {
 		"python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
-		// Checker aus dem .venv verwenden (statt der in den Extensions gebündelten Versionen)
+		// Checker: ty und ruff aus der .venv (README). Pylance aus.
+		"python.languageServer": "None",
 		"ty.importStrategy": "fromEnvironment",
-		"basedpyright.importStrategy": "fromEnvironment"
+		"ruff.importStrategy": "fromEnvironment"
 	},
+	"extensions": {
+		"recommendations": ["astral-sh.ty", "charliermarsh.ruff"],
+		"unwantedRecommendations": ["ms-python.vscode-pylance"]
+	}
 }

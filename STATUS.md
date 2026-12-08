@@ -3,13 +3,14 @@
 ## `testing` auf den Boards testen, vor dem Merge nach `main` (offen, 2026-12-08)
 
 `testing` ändert die Host-Umgebung (uv statt `requirements.txt`) und die
-README. Im Arbeitsbaum liegt zusätzlich, noch nicht committet: `src/main.py`
-startet ohne fehlende Komponenten und deaktiviert deren Funktion (Liste in der
-README unter „Code ausführen“). Neu ist auch das Notebook `board_test.ipynb`
-mit seinem Kernel `ipykernel` in den Dev-Abhängigkeiten; `pyrightconfig.json`
-setzt kein `stubPath` mehr (README, „Wie die Stub-Auflösung funktioniert“).
+README. Außerdem: `src/main.py` startet ohne fehlende Komponenten und
+deaktiviert deren Funktion (Liste in der README unter „Code ausführen“). Neu
+ist auch das Notebook `board_test.ipynb` mit seinem Kernel `ipykernel` in den
+Dev-Abhängigkeiten. ty und ruff sind die einzigen Checker; basedpyright ist
+entfernt, und `LEDclock_RTC-DCF77_MicroPythonESP.code-workspace` schaltet
+Pylance ab (Mad, 2026-12-08).
 
-Auf dem Host geprüft (2026-12-08): basedpyright, ty und ruff fehlerfrei. Ein
+Auf dem Host geprüft (2026-12-08): ty und ruff fehlerfrei. Ein
 Lauf mit nachgebildeten MicroPython-Modulen (ESP32, ESP32-S3, nichts
 angeschlossen) bricht nicht mehr ab; vorher brach er mit
 `Exception: RTC 'RV-8263' nicht gefunden auf Adresse 0x51` ab. Noch nicht
@@ -26,5 +27,5 @@ diese in den Chat kopieren.
 
 ### Nach dem Test
 
-Ergebnisse melden (die Zusammenfassung des Notebooks). Dann committet Claude
-die Änderungen auf `testing` und öffnet den Pull Request `testing` → `main`.
+Ergebnisse melden (die Zusammenfassung des Notebooks). Dann behebt Claude,
+was fehlschlug, und öffnet den Pull Request `testing` → `main`.
