@@ -16,32 +16,58 @@ import temt6000
 
 print("System-Boot: Initialisiere Komponenten...")
 
+
+def _optional(name: str, factory, *args):
+    """Initialisiert eine Komponente; fehlt sie, wird ihre Funktion deaktiviert.
+
+    Parameter
+    ---------
+    * name: Name der Komponente für die Meldung
+    * factory: Funktion, die die Komponente erzeugt
+    * args: Argumente für factory
+
+    Returns
+    -------
+    * Die Komponente oder None, wenn factory eine Exception wirft
+    """
+    try:
+        return factory(*args)
+    except Exception as e:
+        print(f"[BOOT] {name} nicht verfügbar ({e}) - Funktion deaktiviert")
+        return None
+
+
+def _init_rtc_external(i2c: machine.I2C) -> rv8263.RV8263:
+    rtc = rv8263.RV8263(i2c)
+    rtc.init_rtc()
+    return rtc
+
+
 ## 1) Interne RTC des ESP32
 rtc_internal = machine.RTC()
 
 ## 2) I2C-Bus-Initialisierung (Pins & Frequenz aus Board-Konfiguration)
-i2c = boardconfig.get_i2c()
 print("Initialisiere I²C Bus...")
-devices = i2c.scan()
-print("Gefundene I²C Adressen:", [hex(d) for d in devices])
+i2c = _optional("I²C-Bus", boardconfig.get_i2c)
+if i2c is not None:
+    devices = i2c.scan()
+    print("Gefundene I²C Adressen:", [hex(d) for d in devices])
 
 ## 3) I2C-Geräte erkennen und initialisieren
-## Externe RTC 'RV-8263'
-rtc_external = rv8263.RV8263(i2c)
-rtc_external.init_rtc()
+## Externe RTC 'RV-8263' (ohne sie läuft die Uhr nur auf der internen RTC)
+rtc_external = None if i2c is None else _optional("RTC RV-8263", _init_rtc_external, i2c)
 ## Temperatur- und Luftfeuchtigkeitssensor SHT31
-temphum_sensor = sht31.SHT31(i2c)
+temphum_sensor = None if i2c is None else _optional("SHT31", sht31.SHT31, i2c)
 _latest_temp = None
 _latest_hum = None
 
-## 4) Helligkeitssensor TEMT6000
-adc_pin = boardconfig.get_adc_pin()
-light_sensor = temt6000.TEMT6000(adc_pin)
+## 4) Helligkeitssensor TEMT6000 (ohne ihn bleibt die Helligkeit fest)
+light_sensor = _optional("TEMT6000", lambda: temt6000.TEMT6000(boardconfig.get_adc_pin()))
 _latest_lux_perc = None
 
-## 5) DCF77-Sensor
-dcf_pin = boardconfig.get_dcf_pin()
-dcf = dcf77.DCF77(dcf_pin, led_pin=None)  # Optional: Status-LED zur Visualisierung der Signalverarbeitung (boardconfig.get_status_led_pin())
+## 5) DCF77-Sensor (ohne ihn gibt es keine Zeit-Synchronisation)
+## Optional: Status-LED zur Visualisierung der Signalverarbeitung (boardconfig.get_status_led_pin())
+dcf = _optional("DCF77", lambda: dcf77.DCF77(boardconfig.get_dcf_pin(), led_pin=None))
 DCF_MIN_YEAR = 2020
 MAX_SYNC_JUMP_SECONDS = 12 * 60 * 60
 DCF_PROGRESS_TOLERANCE_SECONDS = 20
@@ -53,10 +79,16 @@ _last_dcf_candidate_ticks = None
 ## * 500 kHz für maximale Stabilität bei langen Kabeln oder vielen Modulen
 ## * 1 MHz für flüssigere Darstellung
 ## * 10 MHz für maximale Performance (nur bei sehr kurzen Kabeln und wenigen Modulen stabil)
-spi = boardconfig.get_spi()
-cs = boardconfig.get_spi_cs()
-power_pin = boardconfig.get_display_power_pin()  # None, wenn kein separater Power-Control-Pin vorhanden ist (null in JSON)
-display = max7219wrapper.Max7219Matrix(spi, cs, num_modules=8, power_pin=power_pin, modules_per_row=4)
+## Ein nicht angeschlossenes Display fällt nicht auf (SPI sendet nur); deaktiviert
+## wird es nur, wenn die Pins fehlen. Ohne Display gibt die Uhr die Zeit nur aus.
+def _init_display() -> max7219wrapper.Max7219Matrix:
+    spi = boardconfig.get_spi()
+    cs = boardconfig.get_spi_cs()
+    power_pin = boardconfig.get_display_power_pin()  # None, wenn kein separater Power-Control-Pin vorhanden ist (null in JSON)
+    return max7219wrapper.Max7219Matrix(spi, cs, num_modules=8, power_pin=power_pin, modules_per_row=4)
+
+
+display = _optional("MAX7219-Display", _init_display)
 
 ## --- Hilfsfunktionen ---------------------------------------------------------
 
@@ -236,6 +268,45 @@ def should_accept_dcf_sync(dcf_now: tuple, rtc_now: "tuple | None", recv_ticks) 
 
 ## --- Async-Tasks -------------------------------------------------------------
 
+def _draw_display(display: max7219wrapper.Max7219Matrix, now: tuple) -> None:
+    """Zeichnet Uhrzeit und Sensorwerte auf das Display.
+
+    Parameter
+    ---------
+    * display: Initialisiertes MAX7219-Display
+    * now: Zeit der internen RTC (year, month, day, weekday, hours, minutes, seconds, ...)
+
+    Returns
+    -------
+    * None
+    """
+    ## Display löschen
+    display.clear()
+    ## 1a) Anzeige der Uhrzeit im Format "HH:MM:SS"
+    # time_str = f"{now[4]:02d}:{now[5]:02d}:{now[6]:02d}"
+    ## 1b) Anzeige der Uhrzeit im Format "H:MM" mit blinkendem Doppelpunkt
+    if now[6] % 2 == 0:
+        time_str = f"{now[4]:d}:{now[5]:02d}"
+    else:
+        time_str = f"{now[4]:d} {now[5]:02d}"
+    display.write_text_centered(time_str, 1, max7219wrapper.FONT_5X7, row=0)
+    ## 2) Sensorwerte auf der zweiten Zeile anzeigen (z.B. Temperatur und Luftfeuchtigkeit)
+    if _latest_temp is None or _latest_hum is None:
+        display.write_text_centered("----", 1, max7219wrapper.FONT_5X7, row=1)
+    else:
+        if now[6] % 10 < 5:
+            display.write_text_centered(f"{_latest_temp:.1f} °C", 1, max7219wrapper.FONT_5X7, row=1)
+        else:
+            display.write_text_centered(f"{_latest_hum:.1f} %", 1, max7219wrapper.FONT_5X7, row=1)
+    ## Neue Anzeige schalten
+    display.show()
+
+
+def _fmt(value: "float | None", spec: str) -> str:
+    """Formatiert einen Messwert; None (Sensor fehlt oder Lesefehler) wird zu '--'."""
+    return "--" if value is None else format(value, spec)
+
+
 async def update_display():
     """Aktualisiert die Anzeige im Sekundentakt.
 
@@ -250,26 +321,8 @@ async def update_display():
         now = rtc_internal.datetime()  # Format: (year, month, day, weekday, hours, minutes, seconds)
         print(f"[DISPLAY] {now[0]}-{now[1]:02d}-{now[2]:02d} | {now[4]:02d}:{now[5]:02d}:{now[6]:02d}")
 
-        ## Display löschen
-        display.clear()
-        ## 1a) Anzeige der Uhrzeit im Format "HH:MM:SS"
-        # time_str = f"{now[4]:02d}:{now[5]:02d}:{now[6]:02d}"
-        ## 1b) Anzeige der Uhrzeit im Format "H:MM" mit blinkendem Doppelpunkt
-        if now[6] % 2 == 0:
-            time_str = f"{now[4]:d}:{now[5]:02d}"
-        else:
-            time_str = f"{now[4]:d} {now[5]:02d}"
-        display.write_text_centered(time_str, 1, max7219wrapper.FONT_5X7, row=0)
-        ## 2) Sensorwerte auf der zweiten Zeile anzeigen (z.B. Temperatur und Luftfeuchtigkeit)
-        if _latest_temp is None or _latest_hum is None:
-            display.write_text_centered("----", 1, max7219wrapper.FONT_5X7, row=1)
-        else:
-            if now[6] % 10 < 5:
-                display.write_text_centered(f"{_latest_temp:.1f} °C", 1, max7219wrapper.FONT_5X7, row=1)
-            else:
-                display.write_text_centered(f"{_latest_hum:.1f} %", 1, max7219wrapper.FONT_5X7, row=1)
-        ## Neue Anzeige schalten
-        display.show()
+        if display is not None:
+            _draw_display(display, now)
 
         # await asyncio.sleep(1)
         ## DRIFT-KOMPENSATION
@@ -289,14 +342,14 @@ async def read_sensors():
     global _latest_temp, _latest_hum, _latest_lux_perc
 
     while True:
-        temp, hum = temphum_sensor.get_measurement()
-        _, lux_perc = light_sensor.get_measurement()
+        temp, hum = (None, None) if temphum_sensor is None else temphum_sensor.get_measurement()
+        lux_perc = None if light_sensor is None else light_sensor.get_measurement()[1]
 
         _latest_temp = temp
         _latest_hum = hum
         _latest_lux_perc = lux_perc
 
-        print(f"[SENSORS] {temp:.2f} °C | {hum:.2f} %rF | {lux_perc:.1f} %ADC")
+        print(f"[SENSORS] {_fmt(temp, '.2f')} °C | {_fmt(hum, '.2f')} %rF | {_fmt(lux_perc, '.1f')} %ADC")
 
         ## Anpassung der Display-Helligkeit
         if lux_perc is not None and display is not None:
@@ -316,6 +369,7 @@ async def sync_time():
     -------
     * None
     """
+    assert dcf is not None  # main() startet diesen Task nur mit DCF77
     while True:
         ## Zeit des DCF-Moduls auslesen und RTCs synchronisieren
         if dcf.sync_ready:
@@ -327,22 +381,27 @@ async def sync_time():
                 continue
 
             print(f"[SYNC] Neue DCF-Zeit empfangen: {dcf_now}")
-            rtc_now = rtc_external.get_rtc_time()
+            rtc_now = None if rtc_external is None else rtc_external.get_rtc_time()
             recv_ticks = time.ticks_ms()
 
             accepted, reason = should_accept_dcf_sync(dcf_now, rtc_now, recv_ticks)
-            if accepted:
+            year, month, day, dcf_weekday, hour, minute, second = dcf_now
+            machine_weekday = rv8263.RV8263.dcf_weekday_to_machine(dcf_weekday)
+            if not accepted:
+                print(f"[SYNC] DCF-Zeit verworfen ({reason}): {dcf_now}")
+            elif rtc_external is None:
+                ## Ohne externe RTC: DCF-Zeit -> Interne RTC
+                rtc_internal.datetime((year, month, day, machine_weekday, hour, minute, second, 0))
+                print("[SYNC] DCF-Zeit auf interne RTC übernommen (keine externe RTC)")
+            else:
                 ## Externe RTC synchronisieren: DCF-Zeit -> Externe RTC
-                year, month, day, dcf_weekday, hour, minute, second = dcf_now
-                machine_weekday = rv8263.RV8263.dcf_weekday_to_machine(dcf_weekday)
                 rtc_external.set_rtc_time(year, month, day, machine_weekday, hour, minute, second)
                 print("[SYNC] DCF-Zeit auf RTC übernommen")
-            else:
-                print(f"[SYNC] DCF-Zeit verworfen ({reason}): {dcf_now}")
 
             ## Interne RTC synchronisieren: Externe RTC -> Interne RTC
             # now = rtc_external.get_rtc_time()  # Format: (year, month, day, weekday, hours, minutes, seconds)
-            now = rtc_external.get_rtc_time_machine()  # Format: (year, month, day, weekday, hours, minutes, seconds, subseconds)
+            ## Format: (year, month, day, weekday, hours, minutes, seconds, subseconds)
+            now = None if rtc_external is None else rtc_external.get_rtc_time_machine()
             if now is not None:
                 rtc_internal.datetime(now)
                 print("[SYNC] Interne RTC mit externer RTC synchronisiert")
@@ -361,17 +420,18 @@ async def main() -> None:
     * None
     """
     print("Starte Event-Loop...")
+    tasks: list = [update_display()]  # Display-Aktualisierung (ohne Display nur Ausgabe)
+    if temphum_sensor is not None or light_sensor is not None:
+        tasks.append(read_sensors())  # Sensoren (SHT31/Licht)
+    if dcf is not None:
+        tasks.append(dcf.run())  # DCF-Background-Task
+        tasks.append(sync_time())  # Zeit-Synchronisation DCF77 > externe RTC > interne RTC
     ## Wir nutzen gather, um alle Funktionen gleichzeitig "anzuwerfen"
-    await asyncio.gather(
-        dcf.run(),         # DCF-Background-Task
-        read_sensors(),    # Sensoren (SHT31/Licht)
-        sync_time(),       # Zeit-Synchronisation DCF77 > externe RTC > interne RTC
-        update_display(),  # Display-Aktualisierung
-    )
+    await asyncio.gather(*tasks)
 
 try:
     ## RTC-Sync Externe RTC -> Interne RTC zu Beginn, damit die Uhrzeit direkt korrekt ist
-    rtc_now = rtc_external.get_rtc_time_machine()
+    rtc_now = None if rtc_external is None else rtc_external.get_rtc_time_machine()
     if rtc_now is not None:
         rtc_internal.datetime(rtc_now)
         print("[BOOT] Interne RTC mit externer RTC synchronisiert")

@@ -223,6 +223,18 @@ ausführt.
     uv run mpremote run src/playground/diag_i2c.py   ## Skript vom Host ausführen, ohne es zu kopieren
     uv run mpremote repl                             ## interaktive REPL, Ende mit Ctrl-] oder Ctrl-x
 
+Fehlt eine Komponente, startet die Uhr ohne sie und meldet sie mit einer
+Zeile `[BOOT] … nicht verfügbar (…) - Funktion deaktiviert`:
+
+* ohne RV-8263: Zeit nur in der internen RTC; DCF77 stellt direkt die interne RTC
+* ohne SHT31: `----` statt Temperatur und Feuchte
+* ohne TEMT6000-Pin: feste Helligkeit. Ein nicht angeschlossener TEMT6000
+  fällt nicht auf: der Code liest den offenen ADC-Eingang wie einen Messwert.
+* ohne DCF77-Pin: keine Zeit-Synchronisation. Ein nicht angeschlossener
+  Empfänger liefert nur keine Minute.
+* ohne Display-Pins: Uhrzeit nur auf der Konsole (`[DISPLAY] …`). Ein nicht
+  angeschlossenes Display fällt nicht auf, SPI sendet nur.
+
 `run` schickt nur das Skript; die Module, die es importiert, müssen schon auf
 dem Board liegen. Zum Testen ohne Kopieren `src/` auf dem Board einhängen.
 mpremote hängt es unter `/remote` ein, macht es zum aktuellen Verzeichnis und
