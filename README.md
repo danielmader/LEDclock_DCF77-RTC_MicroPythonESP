@@ -285,10 +285,11 @@ site-packages (`time.pyi`, `machine.pyi`, ...), zusätzlich liefert
 `micropython-stdlib-stubs` ein partielles `stdlib/`-Verzeichnis (u.a. `asyncio`
 mit `sleep_ms`). Die beiden Checker finden sie unterschiedlich:
 
-* **basedpyright/Pylance:** über `stubPath` **und** `typeshedPath` in
-  `pyrightconfig.json` — beide zeigen auf
-  `.venv/lib/python3.11/site-packages`. Bei einem Wechsel der Python-Version
-  müssen diese Pfade angepasst werden!
+* **basedpyright/Pylance:** `typeshedPath` in `pyrightconfig.json` zeigt auf
+  `.venv/lib/python3.11/site-packages` (dessen `stdlib/`); die flachen Stubs
+  kommen aus der venv. Bei einem Wechsel der Python-Version muss der Pfad
+  angepasst werden! `stubPath` nicht auf site-packages setzen: dann verdecken
+  echte Module dort, z. B. `typing_extensions.py`, die stdlib-Stubs.
 * **ty:** kennt keinen `stubPath`, sondern nur ein komplettes Ersatz-Typeshed
   (`[tool.ty.environment].typeshed = ".typeshed"` in `pyproject.toml`).
   `scripts/update-typeshed.sh` baut dieses Verzeichnis aus den installierten
