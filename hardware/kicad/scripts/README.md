@@ -39,9 +39,11 @@ Dateien ab dann nur noch in KiCad pflegen.
   exec flatpak run --command=python3 org.kicad.KiCad "$@"
   ```
 - `uv` und ein Checkout des KiCad-MCP-Servers mit dem Paket `kicad_mcp`, das
-  `build_sch.py` zum Schreiben der Schaltpläne nutzt: <https://github.com/danielmader/KiCad_MCP>,
-  Branch `linux-support` (bis [skfine24/KiCad_MCP#1](https://github.com/skfine24/KiCad_MCP/pull/1)
-  gemergt ist). Pfad über `KICAD_MCP_DIR`, Standard `~/Making/GH_KiCad_MCP`.
+  `build_sch.py` zum Schreiben der Schaltpläne nutzt: der Fork
+  <https://github.com/danielmader/KiCad_MCP>, Tag `v0.9.5-fork.1` oder Branch `linux-support`.
+  Das Original (skfine24/KiCad_MCP) hat die Linux-Korrekturen nicht übernommen
+  ([PR #1](https://github.com/skfine24/KiCad_MCP/pull/1) ohne Merge geschlossen), deshalb pflegen
+  wir den Fork. Pfad über `KICAD_MCP_DIR`, Standard `~/Making/GH_KiCad_MCP`.
 - Optional Inkscape (Flatpak `org.inkscape.Inkscape`) für die PNG- und PDF-Version des Verdrahtungsplans.
 
 Weitere Variablen (`KICAD_SYMBOL_DIR`, `STOCK_FP_DIR`, `WORK`) stehen oben in `generate.sh`.

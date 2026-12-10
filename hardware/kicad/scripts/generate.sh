@@ -5,7 +5,7 @@
 #
 # Overridable environment:
 #   KICAD_MCP_DIR    checkout of the KiCad MCP server providing the kicad_mcp package
-#                    (https://github.com/danielmader/KiCad_MCP, branch linux-support, until merged upstream)
+#                    (maintained fork https://github.com/danielmader/KiCad_MCP, tag v0.9.5-fork.1)
 #   KICAD_SYMBOL_DIR KiCad stock symbol libraries (auto-detected for the Flatpak)
 #   KICAD_CLI        kicad-cli            (Flatpak: wrapper around 'flatpak run --command=kicad-cli org.kicad.KiCad')
 #   KICAD_PYTHON     Python with pcbnew   (Flatpak: wrapper around 'flatpak run --command=python3 org.kicad.KiCad')
